@@ -3,24 +3,25 @@ import { getProjects, getSiteUrl } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const projects = getProjects();
-  const now = new Date();
-
-  const projectUrls: MetadataRoute.Sitemap = projects.map((project) => ({
+  const staticRoutes = [
+    { path: "", priority: 1 },
+    { path: "/about", priority: 0.7 },
+    { path: "/projects", priority: 0.9 },
+    { path: "/contact", priority: 0.6 },
+  ];
+  const projectRoutes: MetadataRoute.Sitemap = getProjects().map((project) => ({
     url: `${siteUrl}/projects/${project.slug}`,
-    lastModified: now,
     changeFrequency: "monthly",
     priority: 0.8,
     images: [`${siteUrl}${project.thumbnail}`],
   }));
 
   return [
-    {
-      url: siteUrl,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...projectUrls,
+    ...staticRoutes.map(({ path, priority }) => ({
+      url: `${siteUrl}${path}`,
+      changeFrequency: "monthly" as const,
+      priority,
+    })),
+    ...projectRoutes,
   ];
 }

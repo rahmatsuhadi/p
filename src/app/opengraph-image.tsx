@@ -1,11 +1,8 @@
 import { ImageResponse } from "next/og";
 import { getSiteUrl } from "@/lib/data";
 
-export const alt = "Rahmat Suhadi | Frontend & Fullstack Developer";
-export const size = {
-  width: 1200,
-  height: 630,
-};
+export const alt = "Rahmat Suhadi, Full-stack Developer in Yogyakarta, Indonesia";
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
@@ -19,107 +16,84 @@ export default function OpenGraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#0C0E12",
-        color: "#F3F5F8",
-        padding: "64px",
-        fontFamily: "sans-serif",
+        backgroundColor: "#F7F4EE",
+        color: "#22231F",
+        padding: "58px 68px",
+        fontFamily: "serif",
       }}
     >
       <div
         style={{
           display: "flex",
-          alignItems: "center",
           justifyContent: "space-between",
-          borderBottom: "1px solid #252C38",
-          paddingBottom: "28px",
+          alignItems: "center",
         }}
       >
-        <div
+        <span style={{ fontSize: "27px", fontWeight: 700 }}>
+          Rahmat<span style={{ color: "#72503E" }}>.</span>
+        </span>
+        <span
           style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "16px",
+            color: "#625F59",
+            fontFamily: "sans-serif",
+            fontSize: "18px",
           }}
         >
-          <div
-            style={{
-              width: "40px",
-              height: "40px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              backgroundColor: "#14181F",
-              border: "1px solid #252C38",
-              borderRadius: "10px",
-              fontSize: "22px",
-              fontWeight: 700,
-              letterSpacing: "-0.04em",
-            }}
-          >
-            <span style={{ color: "#F3F5F8" }}>M</span>
-            <span style={{ color: "#F26B3A" }}>.</span>
-          </div>
-          <span
-            style={{
-              fontSize: "20px",
-              color: "#F26B3A",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-            }}
-          >
-            PORTOFOLIO
-          </span>
-        </div>
-        <span style={{ fontSize: "20px", color: "#9AA4B2" }}>
-          Yogyakarta, ID
+          Yogyakarta, Indonesia
         </span>
       </div>
-
       <div
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: "20px",
-          backgroundColor: "#14181F",
-          border: "1px solid #252C38",
-          borderRadius: "20px",
-          padding: "48px",
+          gap: "18px",
+          border: "1px solid #E4DED4",
+          borderRadius: "24px",
+          backgroundColor: "#FFFEFA",
+          padding: "42px 48px",
         }}
       >
         <span
           style={{
-            fontSize: "68px",
-            fontWeight: 700,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.08,
-            color: "#F3F5F8",
+            color: "#72503E",
+            fontFamily: "sans-serif",
+            fontSize: "19px",
           }}
         >
-          Rahmat Suhadi
+          Full-stack Developer
         </span>
         <span
           style={{
-            fontSize: "28px",
-            color: "#9AA4B2",
-            lineHeight: 1.4,
+            fontSize: "64px",
+            lineHeight: 1.02,
+            letterSpacing: "-0.03em",
           }}
         >
-          Frontend &amp; Fullstack Developer · React, Next.js, Nuxt.js &amp;
-          TypeScript
+          Thoughtful interfaces.
+          <br />
+          Reliable systems.
+        </span>
+        <span
+          style={{
+            color: "#4C4A44",
+            fontFamily: "sans-serif",
+            fontSize: "23px",
+          }}
+        >
+          Web applications, dashboards, and digital systems.
         </span>
       </div>
-
       <div
         style={{
           display: "flex",
-          alignItems: "center",
           justifyContent: "space-between",
-          fontSize: "20px",
-          color: "#9AA4B2",
+          color: "#625F59",
+          fontFamily: "sans-serif",
+          fontSize: "17px",
         }}
       >
-        <span>Antarmuka web yang rapi, cepat, dan mudah dirawat</span>
-        <span style={{ color: "#F26B3A" }}>{host}</span>
+        <span>React · Next.js · Nuxt · TypeScript</span>
+        <span>{host}</span>
       </div>
     </div>,
     size,

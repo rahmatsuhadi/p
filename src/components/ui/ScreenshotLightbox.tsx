@@ -25,53 +25,75 @@ export function ScreenshotLightbox({
 
   const close = useCallback(() => setActiveIndex(null), []);
   const prev = useCallback(() => {
-    setActiveIndex((i) =>
-      i === null ? null : (i - 1 + screenshots.length) % screenshots.length,
+    setActiveIndex((index) =>
+      index === null
+        ? null
+        : (index - 1 + screenshots.length) % screenshots.length,
     );
   }, [screenshots.length]);
   const next = useCallback(() => {
-    setActiveIndex((i) => (i === null ? null : (i + 1) % screenshots.length));
+    setActiveIndex((index) =>
+      index === null ? null : (index + 1) % screenshots.length,
+    );
   }, [screenshots.length]);
 
   useEffect(() => {
-    if (activeIndex === null) {
-      document.body.style.overflow = "";
-      return;
-    }
+    if (activeIndex === null || !dialogRef.current) return;
 
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const dialog = dialogRef.current;
+    const closeButton = dialog.querySelector<HTMLButtonElement>(
+      "[data-dialog-close]",
+    );
     document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
-    };
-    window.addEventListener("keydown", onKeyDown);
+    closeButton?.focus();
 
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      } else if (event.key === "ArrowLeft") {
+        prev();
+      } else if (event.key === "ArrowRight") {
+        next();
+      } else if (event.key === "Tab") {
+        const focusable = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
+      previouslyFocused?.focus();
     };
-  }, [activeIndex, close, prev, next]);
+  }, [activeIndex, close, next, prev]);
 
   useGSAP(
     () => {
       if (activeIndex === null || !mediaRef.current) return;
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      if (reduceMotion) return;
-
-      if (dialogRef.current) {
-        gsap.fromTo(
-          dialogRef.current,
-          { autoAlpha: 0 },
-          { autoAlpha: 1, duration: 0.2, ease: "power2.out" },
-        );
-      }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.fromTo(
         mediaRef.current,
-        { autoAlpha: 0, scale: 0.97 },
-        { autoAlpha: 1, scale: 1, duration: 0.25, ease: "power2.out" },
+        { autoAlpha: 0, scale: 0.985 },
+        { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power2.out" },
       );
     },
     { dependencies: [activeIndex] },
@@ -79,27 +101,26 @@ export function ScreenshotLightbox({
 
   return (
     <>
-      <div className="space-y-6">
-        {screenshots.map((src, i) => (
+      <div className="screenshot-list">
+        {screenshots.map((src, index) => (
           <button
             key={src}
             type="button"
-            onClick={() => setActiveIndex(i)}
-            aria-label={`Perbesar tangkapan layar ${i + 1} dari ${projectName}`}
-            className="group relative block w-full aspect-video rounded-2xl overflow-hidden bg-surface border border-border p-3 sm:p-5 text-left transition-colors hover:border-accent/60"
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Enlarge screenshot ${index + 1} of ${screenshots.length} for ${projectName}`}
+            className="screenshot-trigger"
           >
-            <div className="relative w-full h-full">
+            <span className="screenshot-image">
               <Image
                 src={src}
-                alt={`${projectName} tangkapan layar ${i + 1}`}
+                alt={`${projectName} interface screenshot ${index + 1}`}
                 fill
-                className="object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-                sizes="(max-width: 768px) 100vw, 768px"
+                sizes="(max-width: 768px) 100vw, 1100px"
+                className="object-contain"
               />
-            </div>
-            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-background/85 backdrop-blur-md border border-border px-2.5 py-1.5 font-mono text-[11px] text-foreground opacity-90 group-hover:opacity-100">
-              <MagnifyingGlassPlus size={14} aria-hidden="true" />
-              Perbesar
+            </span>
+            <span className="screenshot-expand">
+              <MagnifyingGlassPlus size={15} aria-hidden="true" /> View larger
             </span>
           </button>
         ))}
@@ -110,60 +131,58 @@ export function ScreenshotLightbox({
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label={`Pratinjau tangkapan layar ${projectName}`}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) close();
+          aria-labelledby="screenshot-dialog-title"
+          tabIndex={-1}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) close();
           }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") close();
+          onKeyDown={(event) => {
+            if (event.key === "Escape") close();
           }}
-          className="fixed inset-0 z-50 bg-background/95 backdrop-blur-2xl flex flex-col items-center justify-center p-4 sm:p-8"
+          className="screenshot-dialog"
         >
-          <div className="relative w-full max-w-5xl">
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <p className="font-mono text-xs text-muted-foreground tabular-nums">
-                {projectName} · {activeIndex + 1} / {screenshots.length}
-              </p>
+          <div className="screenshot-dialog-content">
+            <div className="screenshot-dialog-topline">
+              <div>
+                <p id="screenshot-dialog-title">{projectName}</p>
+                <span>
+                  Screenshot {activeIndex + 1} of {screenshots.length}
+                </span>
+              </div>
               <button
                 type="button"
+                data-dialog-close
                 onClick={close}
-                aria-label="Tutup pratinjau"
-                className="min-w-11 min-h-11 rounded-full border border-border bg-surface text-foreground hover:border-accent/60 flex items-center justify-center"
+                aria-label="Close screenshot viewer"
+                className="screenshot-dialog-close"
               >
-                <X size={20} weight="bold" aria-hidden="true" />
+                <X size={19} aria-hidden="true" />
               </button>
             </div>
-
-            <div
-              ref={mediaRef}
-              className="relative aspect-video w-full rounded-2xl border border-border bg-surface overflow-hidden p-2 sm:p-4"
-            >
+            <div ref={mediaRef} className="screenshot-dialog-media">
               <Image
                 src={screenshots[activeIndex]}
-                alt={`${projectName} tangkapan layar ${activeIndex + 1}`}
+                alt={`${projectName} interface screenshot ${activeIndex + 1}`}
                 fill
-                className="object-contain"
                 sizes="100vw"
+                className="object-contain"
               />
             </div>
-
             {screenshots.length > 1 && (
-              <div className="flex items-center justify-center gap-3 mt-4">
+              <div className="screenshot-dialog-controls">
                 <button
                   type="button"
                   onClick={prev}
-                  aria-label="Tangkapan layar sebelumnya"
-                  className="min-w-11 min-h-11 rounded-full border border-border bg-surface text-foreground hover:border-accent/60 flex items-center justify-center"
+                  aria-label="Previous screenshot"
                 >
-                  <CaretLeft size={18} weight="bold" aria-hidden="true" />
+                  <CaretLeft size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={next}
-                  aria-label="Tangkapan layar berikutnya"
-                  className="min-w-11 min-h-11 rounded-full border border-border bg-surface text-foreground hover:border-accent/60 flex items-center justify-center"
+                  aria-label="Next screenshot"
                 >
-                  <CaretRight size={18} weight="bold" aria-hidden="true" />
+                  <CaretRight size={18} aria-hidden="true" />
                 </button>
               </div>
             )}

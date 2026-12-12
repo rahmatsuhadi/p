@@ -1,10 +1,10 @@
 {
   "name": "Rahmat Suhadi",
-  "title": "Frontend & Fullstack Developer",
-  "tagline": "Saya membangun antarmuka web yang rapi, cepat, dan nyaman dipakai. Fokus di frontend, namun terbiasa menangani sisi backend saat produk membutuhkannya.",
-  "avatarUrl": "/images/me.webp",
+  "title": "Full-stack Developer",
+  "tagline": "I build web applications from interface to backend, including dashboards, business systems, and digital products.",
+  "avatarUrl": "/images/me-casual.webp",
   "resumeUrl": "/resume.pdf",
-  "about": "Saya Rahmat Suhadi, developer berbasis di Yogyakarta yang sehari-hari membangun aplikasi web menggunakan React, Next.js, Nuxt.js, dan TypeScript.\n\nSaat membangun antarmuka, saya menjaga tampilan tetap rapi sekaligus memastikan kodenya mudah dirawat dan ringan di berbagai perangkat. Saya terbiasa bekerja langsung dengan desainer maupun tim backend untuk menerjemahkan ide dan rancangan menjadi produk yang siap dipakai pengguna.\n\nDi luar pekerjaan utama, saya senang mengeksplorasi detail interaksi UI, mencoba teknik animasi web baru, dan berkontribusi di proyek open source.",
+  "about": "I’m Rahmat Suhadi, a Full-stack Developer based in Yogyakarta. My main focus is web application development, working across frontend interfaces, backend services, API integration, and data structures to build complete products.\n\nI enjoy solving practical problems through software. My work has included dashboards, business systems, portals, booking workflows, and an offline-first personal finance product. I pay attention to the details that make these tools useful day to day: clear interactions, dependable data flows, and code that teammates can understand and extend.\n\nWeb development is my professional focus. I’m also currently exploring mobile application development as a learning area.",
   "socials": {
     "github": "https://github.com/rahmatsuhadi",
     "linkedin": "https://linkedin.com/in/rahmat-suhadi",

@@ -5,9 +5,9 @@ import {
   GithubLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/ui/Badge";
 import { ScreenshotLightbox } from "@/components/ui/ScreenshotLightbox";
 import {
   getAdjacentProjects,
@@ -23,8 +23,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const projects = getProjects();
-  return projects.map((p) => ({ slug: p.slug }));
+  return getProjects().map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -32,26 +31,32 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-  if (!project) return { title: "Proyek Tidak Ditemukan" };
+  if (!project) return { title: "Project not found", robots: { index: false } };
+
   const siteUrl = getSiteUrl();
+  const title = `${project.name} | Rahmat Suhadi`;
 
   return {
     title: project.name,
     description: project.shortDescription,
-    alternates: {
-      canonical: `/projects/${project.slug}`,
-    },
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
-      title: `${project.name} | Rahmat Suhadi`,
+      title,
       description: project.shortDescription,
       type: "article",
-      locale: "id_ID",
+      locale: "en_US",
       url: `${siteUrl}/projects/${project.slug}`,
       siteName: "Rahmat Suhadi",
+      images: [
+        {
+          url: `${siteUrl}${project.thumbnail}`,
+          alt: `${project.name} interface`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.name} | Rahmat Suhadi`,
+      title,
       description: project.shortDescription,
     },
   };
@@ -65,38 +70,28 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const profile = getProfile();
   const siteUrl = getSiteUrl();
   const { prev, next } = getAdjacentProjects(slug);
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CreativeWork",
-        inLanguage: "id-ID",
+        inLanguage: "en-US",
         name: project.name,
         description: project.fullDescription,
         url: `${siteUrl}/projects/${project.slug}`,
         image: `${siteUrl}${project.thumbnail}`,
-        author: {
-          "@type": "Person",
-          name: profile.name,
-          url: siteUrl,
-        },
+        author: { "@type": "Person", name: profile.name, url: siteUrl },
         keywords: project.techStack.join(", "),
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Beranda",
-            item: siteUrl,
-          },
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Proyek",
-            item: `${siteUrl}/#projects`,
+            name: "Projects",
+            item: `${siteUrl}/projects`,
           },
           {
             "@type": "ListItem",
@@ -110,46 +105,38 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   };
 
   return (
-    <main id="main-content" className="min-h-dvh">
+    <main id="main-content" className="case-study-main">
       <script
         type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD serialized via JSON.stringify
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD is serialized from local project data
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      <div className="max-w-3xl mx-auto px-6 pt-28 md:pt-32 pb-20">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10 min-h-11"
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          Kembali ke Proyek
-        </Link>
-
-        <ProjectDetailClient>
-          <header className="mb-12 pb-8 border-b border-border">
-            <p className="font-mono text-xs text-accent mb-3">
-              {project.category} · {project.position}
-            </p>
-            <h1 className="font-[family-name:var(--font-display)] text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1] text-foreground mb-5">
-              {project.name}
-            </h1>
-            <div className="flex flex-wrap gap-1.5 mb-6">
-              {project.techStack.map((tech) => (
-                <Badge key={tech}>{tech}</Badge>
+      <ProjectDetailClient>
+        <article className="case-study-shell">
+          <Link href="/projects" className="case-back-link">
+            <ArrowLeft size={16} aria-hidden="true" /> All Projects
+          </Link>
+          <header className="case-heading">
+            <p className="eyebrow">{project.category}</p>
+            <h1>{project.name}</h1>
+            <p className="case-role">My role: {project.position}</p>
+            <p className="case-summary">{project.shortDescription}</p>
+            <ul className="case-tech-list" aria-label="Technologies used">
+              {project.techStack.map((technology) => (
+                <li key={technology}>{technology}</li>
               ))}
-            </div>
+            </ul>
             {(project.liveUrl || project.repoUrl) && (
-              <div className="flex flex-wrap gap-3">
+              <div className="case-external-links">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent text-accent-foreground px-5 py-2.5 min-h-11 text-sm font-medium transition-opacity hover:opacity-95"
+                    className="button button-dark"
                   >
+                    Visit Project{" "}
                     <ArrowSquareOut size={16} aria-hidden="true" />
-                    Demo Langsung
                   </a>
                 )}
                 {project.repoUrl && (
@@ -157,71 +144,67 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 min-h-11 text-sm font-medium text-foreground transition-colors hover:border-accent/60"
+                    className="button button-quiet"
                   >
-                    <GithubLogo size={16} aria-hidden="true" />
-                    Repositori
+                    View Source <GithubLogo size={17} aria-hidden="true" />
                   </a>
                 )}
               </div>
             )}
           </header>
 
-          <section className="mb-10">
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground mb-3">
-              Ringkasan
-            </h2>
-            <p className="text-base text-muted-foreground leading-relaxed max-w-[65ch]">
-              {project.fullDescription}
-            </p>
-          </section>
+          <div className="case-hero-image">
+            <Image
+              src={project.thumbnail}
+              alt={`${project.name} interface`}
+              fill
+              loading="eager"
+              sizes="(max-width: 800px) 100vw, 1200px"
+              className="object-contain"
+            />
+          </div>
 
-          <section className="mb-10">
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground mb-3">
-              Tantangan
-            </h2>
-            <ul className="space-y-2.5">
-              {project.problems.map((problem) => (
-                <li
-                  key={problem}
-                  className="text-sm md:text-base text-muted-foreground leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.7em] before:w-1.5 before:h-px before:bg-accent"
-                >
-                  {problem}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="mb-10">
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground mb-3">
-              Solusi
-            </h2>
-            <ul className="space-y-2.5">
-              {project.solutions.map((solution) => (
-                <li
-                  key={solution}
-                  className="text-sm md:text-base text-muted-foreground leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.7em] before:w-1.5 before:h-px before:bg-accent"
-                >
-                  {solution}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="mb-12">
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground mb-3">
-              Keputusan Tech Stack
-            </h2>
-            <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-[65ch]">
-              {project.techStackReasons}
-            </p>
-          </section>
+          <div className="case-content-grid">
+            <aside className="case-overview">
+              <p className="eyebrow">Project overview</p>
+              <p>{project.fullDescription}</p>
+            </aside>
+            <div className="case-sections">
+              <section aria-labelledby="case-challenge-title">
+                <p className="eyebrow">Context</p>
+                <h2 id="case-challenge-title">The challenge</h2>
+                <ul>
+                  {project.problems.map((problem) => (
+                    <li key={problem}>{problem}</li>
+                  ))}
+                </ul>
+              </section>
+              <section aria-labelledby="case-contribution-title">
+                <p className="eyebrow">My contribution</p>
+                <h2 id="case-contribution-title">What I built</h2>
+                <ul>
+                  {project.solutions.map((solution) => (
+                    <li key={solution}>{solution}</li>
+                  ))}
+                </ul>
+              </section>
+              <section aria-labelledby="case-technical-title">
+                <p className="eyebrow">Implementation</p>
+                <h2 id="case-technical-title">Technical decisions</h2>
+                <p>{project.techStackReasons}</p>
+              </section>
+            </div>
+          </div>
 
           {project.screenshots.length > 0 && (
-            <section className="mb-14">
-              <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground mb-4">
-                Tangkapan Layar
-              </h2>
+            <section
+              className="case-screenshots"
+              aria-labelledby="case-screenshots-title"
+            >
+              <div className="case-section-heading">
+                <p className="eyebrow">Product views</p>
+                <h2 id="case-screenshots-title">In the product</h2>
+              </div>
               <ScreenshotLightbox
                 screenshots={project.screenshots}
                 projectName={project.name}
@@ -230,45 +213,35 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           )}
 
           {(prev || next) && (
-            <nav
-              aria-label="Navigasi antar proyek"
-              className="pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4"
-            >
+            <nav className="case-project-nav" aria-label="Related projects">
               {prev ? (
                 <Link
                   href={`/projects/${prev.slug}`}
-                  className="group rounded-xl border border-border bg-surface p-5 hover:border-accent/60 transition-colors"
+                  className="case-project-link"
                 >
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground mb-1">
-                    <ArrowLeft size={14} aria-hidden="true" />
-                    Proyek Sebelumnya
+                  <span>
+                    <ArrowLeft size={15} aria-hidden="true" /> Previous project
                   </span>
-                  <p className="text-base font-semibold text-foreground group-hover:text-accent transition-colors">
-                    {prev.name}
-                  </p>
+                  <strong>{prev.name}</strong>
                 </Link>
               ) : (
-                <div className="hidden sm:block" />
+                <span />
               )}
-
               {next && (
                 <Link
                   href={`/projects/${next.slug}`}
-                  className="group rounded-xl border border-border bg-surface p-5 text-left sm:text-right hover:border-accent/60 transition-colors"
+                  className="case-project-link case-project-next"
                 >
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground mb-1">
-                    Proyek Berikutnya
-                    <ArrowRight size={14} aria-hidden="true" />
+                  <span>
+                    Next project <ArrowRight size={15} aria-hidden="true" />
                   </span>
-                  <p className="text-base font-semibold text-foreground group-hover:text-accent transition-colors">
-                    {next.name}
-                  </p>
+                  <strong>{next.name}</strong>
                 </Link>
               )}
             </nav>
           )}
-        </ProjectDetailClient>
-      </div>
+        </article>
+      </ProjectDetailClient>
     </main>
   );
 }

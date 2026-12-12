@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — R. Creative Software Developer Portfolio (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D1D1B',
+        'on-primary': '#F8F7F1',
+        'paper': '#F8F7F1',
+        'on-paper': '#1D1D1B',
+        'paper-white': '#FFFDF8',
+        'on-paper-white': '#1D1D1B',
+        'paper-muted': '#F0EEE5',
+        'on-paper-muted': '#1D1D1B',
+        'ink': '#1D1D1B',
+        'on-ink': '#F8F7F1',
+        'ink-soft': '#5D5B55',
+        'rule': '#DCE1DC',
+        'yellow': '#F4D35E',
+        'on-yellow': '#1D1D1B',
+        'mint': '#BFE3D0',
+        'on-mint': '#1D1D1B',
+        'pink': '#F2B8C6',
+        'on-pink': '#1D1D1B',
+        'sky': '#B9D2F2',
+        'on-sky': '#1D1D1B',
+        'blue': '#4666B0',
+        'on-blue': '#FFFDF8',
+        'coral': '#F19A7A',
+        'on-coral': '#1D1D1B',
+        'success': '#4D8A69',
+        'on-success': '#151414',
+        'danger': '#C64E4E',
+        'on-danger': '#FFFEFA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'hand': ['"Caveat"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '0.95', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '1.0', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '1.05', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '1.15', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '1.25', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.25', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.25', letterSpacing: '0.3px', fontWeight: '500' }],
+        'hand-lg': ['24px', { lineHeight: '1.2', letterSpacing: '0px', fontWeight: '600' }],
+        'hand-md': ['20px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'hand-sm': ['16px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '1.4', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.35', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'paper-lift': '180ms',
+        'note-shift': '220ms',
+        'page-enter': '320ms',
+      },
+      transitionDelay: {
+        'paper-lift': '0ms',
+        'note-shift': '0ms',
+        'page-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'paper-lift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'note-shift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'page-enter': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Caveat:wght@500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .paper-ruled {
+      background-color: #F8F7F1;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(105, 125, 120, 0.12) 32px
+      );
+    }
+    .paper-shadow {
+      box-shadow: 3px 5px 0 rgba(29, 29, 27, 0.10);
+    }
+    .paper-shadow-lg {
+      box-shadow: 5px 8px 0 rgba(29, 29, 27, 0.12);
+    }
+    .tape-strip {
+      background-color: rgba(244, 211, 94, 0.72);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+    .tape-mint {
+      background-color: rgba(191, 227, 208, 0.78);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-paper text-on-paper paper-ruled font-body antialiased selection:bg-yellow selection:text-on-yellow">
+
+  <div class="min-h-[884px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. COMPACT MOBILE NOTEBOOK HEADER -->
+    <header class="sticky top-0 z-30 bg-paper border-b border-ink">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-gutter-xs">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+          <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">CONTACT</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#top" aria-current="page" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm bg-yellow border border-ink rounded-sm font-mono text-mono-sm text-on-yellow uppercase" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-ink" aria-hidden="true"></span>
+            <span>CONTACT</span>
+          </a>
+          <button type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-11 h-11 bg-paper-white text-ink border border-ink rounded-sm paper-shadow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section class="px-gutter-md pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="self-start px-gutter-sm py-0.5 bg-sky text-on-sky border border-ink rounded-sm font-mono text-mono-sm uppercase -rotate-1 paper-shadow" data-design-text-token="mono-sm">
+          THE LAST PAGE — PAGE 06
+        </span>
+
+        <h1 class="font-display text-display-xl-mobile text-ink uppercase tracking-wide text-balance" data-design-text-token="display-xl-mobile">
+          GOT <span class="inline-block px-gutter-xs bg-yellow text-on-yellow border border-ink -rotate-1">SOMETHING IN MIND</span>?
+        </h1>
+
+        <p class="font-body text-body-md text-ink-soft border-l-2 border-coral pl-gutter-md text-pretty" data-design-text-token="body-md">
+          Have a project, an interesting idea, or just want to say hello? I&#39;d love to hear from you.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">Don&#39;t be shy!</span>
+          <span class="font-hand text-hand-md text-ink" data-design-text-token="hand-md">• Your next idea starts here.</span>
+        </div>
+      </section>
+
+      <!-- 3. CONTACT FORM -->
+      <section class="px-gutter-md pb-gutter-xl">
+        <div class="bg-paper-white border border-ink rounded-sm p-gutter-md paper-shadow-lg relative">
+          <div class="tape-strip w-16 h-3.5 -rotate-2 absolute -top-2 left-gutter-md" aria-hidden="true"></div>
+
+          <div class="border-b border-ink/20 pb-gutter-sm mb-gutter-md">
+            <span class="font-mono text-mono-sm text-ink-soft uppercase block" data-design-text-token="mono-sm">NOTEBOOK MESSAGE SHEET</span>
+            <h2 class="font-headline text-headline-md text-ink uppercase" data-design-text-token="headline-md">WRITE A NOTE</h2>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md" novalidate>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">YOUR NAME</span>
+              <input type="text" placeholder="How should I call you?" class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-paper text-ink placeholder:text-ink-soft border border-ink rounded-sm font-body text-body-md focus:bg-paper-white focus:border-ink focus:ring-2 focus:ring-yellow focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">YOUR EMAIL</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-ink-soft text-title-md pointer-events-none">mail</span>
+                <input type="email" placeholder="you@domain.com" inputmode="email" class="w-full min-h-[44px] pl-11 pr-gutter-md py-gutter-sm bg-paper text-ink placeholder:text-ink-soft border border-ink rounded-sm font-body text-body-md focus:bg-paper-white focus:border-ink focus:ring-2 focus:ring-yellow focus:outline-none">
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">WHAT&#39;S THIS ABOUT?</span>
+              <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-paper text-ink border border-ink rounded-sm font-body text-body-md focus:bg-paper-white focus:border-ink focus:ring-2 focus:ring-yellow focus:outline-none">
+                <option value="Project Collaboration">Project Collaboration</option>
+                <option value="Freelance Opportunity">Freelance Opportunity</option>
+                <option value="Website Development">Website Development</option>
+                <option value="Just Saying Hello">Just Saying Hello</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">TELL ME A LITTLE MORE</span>
+              <textarea rows="4" placeholder="Share a quick overview of your idea..." class="w-full px-gutter-md py-gutter-sm bg-paper text-ink placeholder:text-ink-soft border border-ink rounded-sm font-body text-body-md focus:bg-paper-white focus:border-ink focus:ring-2 focus:ring-yellow focus:outline-none"></textarea>
+              <span class="font-body text-body-sm text-ink-soft" data-design-text-token="body-sm">Visual prototype form — no backend delivery wired yet.</span>
+            </label>
+
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-ink text-on-ink border border-ink rounded-sm paper-shadow">
+              <span class="font-body text-label-lg uppercase" data-design-text-token="label-lg">SEND MY MESSAGE →</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. AVAILABILITY STICKY NOTE -->
+      <section class="px-gutter-md pb-gutter-xl">
+        <div class="bg-yellow border border-ink rounded-sm p-gutter-md paper-shadow-lg relative">
+          <div class="tape-mint w-16 h-3.5 -rotate-3 absolute -top-2 left-gutter-md" aria-hidden="true"></div>
+          <span class="inline-block px-gutter-xs py-0.5 bg-paper-white border border-ink rounded-sm font-mono text-mono-sm text-ink uppercase mb-gutter-xs" data-design-text-token="mono-sm">
+            STATUS NOTE
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink uppercase mb-gutter-xs" data-design-text-token="headline-lg-mobile">
+            OPEN TO INTERESTING IDEAS.
+          </h2>
+          <p class="font-body text-body-md text-on-yellow text-pretty" data-design-text-token="body-md">
+            I&#39;m always interested in exploring meaningful projects, creative collaborations, and opportunities to build something useful.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. DIRECT CONTACT -->
+      <section class="px-gutter-md pb-gutter-xl">
+        <div class="bg-paper-white border border-ink rounded-sm p-gutter-md paper-shadow flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-ink uppercase" data-design-text-token="headline-md">
+            OR JUST REACH OUT DIRECTLY.
+          </h2>
+
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm bg-paper border border-ink/40 rounded-sm">
+            <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">EMAIL</span>
+            <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">[email@placeholder]</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm bg-paper border border-ink/40 rounded-sm">
+            <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">GITHUB</span>
+            <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">[github.com/placeholder]</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm bg-paper border border-ink/40 rounded-sm">
+            <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">LINKEDIN</span>
+            <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">[linkedin.com/in/placeholder]</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. COMPACT MOBILE FOOTER -->
+    <footer class="bg-paper-muted border-t border-ink px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+        <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">© 2026 R.</span>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap gap-gutter-md">
+        <a href="../home-mobile/HomeMobile.html" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">HOME</a>
+        <a href="../about-mobile/AboutMobile.html" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">ABOUT</a>
+        <a href="../case-study-mobile/CaseStudyMobile.html" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">CASE STUDY</a>
+        <a href="../playground-mobile/PlaygroundMobile.html" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">PLAYGROUND</a>
+        <a href="#top" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">CONTACT</a>
+      </nav>
+      <div class="flex flex-wrap gap-gutter-md pt-gutter-xs border-t border-ink/20">
+        <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">GitHub [placeholder]</span>
+        <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">LinkedIn [placeholder]</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

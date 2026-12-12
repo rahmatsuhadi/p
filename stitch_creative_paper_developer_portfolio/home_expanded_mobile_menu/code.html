@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R. — Expanded Mobile Navigation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D1D1B',
+        'on-primary': '#F8F7F1',
+        'paper': '#F8F7F1',
+        'on-paper': '#1D1D1B',
+        'paper-white': '#FFFDF8',
+        'on-paper-white': '#1D1D1B',
+        'paper-muted': '#F0EEE5',
+        'on-paper-muted': '#1D1D1B',
+        'ink': '#1D1D1B',
+        'on-ink': '#F8F7F1',
+        'ink-soft': '#5D5B55',
+        'rule': '#DCE1DC',
+        'yellow': '#F4D35E',
+        'on-yellow': '#1D1D1B',
+        'mint': '#BFE3D0',
+        'on-mint': '#1D1D1B',
+        'pink': '#F2B8C6',
+        'on-pink': '#1D1D1B',
+        'sky': '#B9D2F2',
+        'on-sky': '#1D1D1B',
+        'blue': '#4666B0',
+        'on-blue': '#FFFDF8',
+        'coral': '#F19A7A',
+        'on-coral': '#1D1D1B',
+        'success': '#4D8A69',
+        'on-success': '#151414',
+        'danger': '#C64E4E',
+        'on-danger': '#FFFEFA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'hand': ['"Caveat"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '0.95', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '1.0', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '1.05', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '1.15', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '1.25', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.25', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.25', letterSpacing: '0.3px', fontWeight: '500' }],
+        'hand-lg': ['24px', { lineHeight: '1.2', letterSpacing: '0px', fontWeight: '600' }],
+        'hand-md': ['20px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'hand-sm': ['16px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '1.4', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.35', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'paper-lift': '180ms',
+        'note-shift': '220ms',
+        'page-enter': '320ms',
+      },
+      transitionDelay: {
+        'paper-lift': '0ms',
+        'note-shift': '0ms',
+        'page-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'paper-lift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'note-shift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'page-enter': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Caveat:wght@500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .paper-ruled {
+      background-color: #F8F7F1;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(105, 125, 120, 0.12) 32px
+      );
+    }
+    .paper-shadow {
+      box-shadow: 3px 5px 0 rgba(29, 29, 27, 0.10);
+    }
+    .tape-strip {
+      background-color: rgba(244, 211, 94, 0.72);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-paper text-on-paper paper-ruled font-body antialiased selection:bg-yellow selection:text-on-yellow">
+
+  <div class="min-h-[884px] flex flex-col justify-between overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- EXPANDED MOBILE MENU HEADER -->
+    <header class="border-b border-ink bg-paper">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <div class="inline-flex items-center gap-gutter-xs">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+          <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">INDEX // MENU</span>
+        </div>
+
+        <button type="button" aria-label="Close navigation menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-11 h-11 bg-paper-white text-ink border border-ink rounded-sm paper-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- FULL-SCREEN PAPER NOTEBOOK NAVIGATION LIST -->
+    <main class="flex-1 px-gutter-md py-gutter-xl flex flex-col justify-center gap-gutter-lg">
+      <div class="flex items-center justify-between border-b border-dashed border-ink/40 pb-gutter-xs">
+        <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">NOTEBOOK CONTENTS</span>
+        <span class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">pick a page →</span>
+      </div>
+
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+        <a href="#home" aria-current="page" class="flex items-center justify-between min-h-[56px] px-gutter-md py-gutter-sm bg-yellow text-on-yellow border border-ink rounded-sm paper-shadow -rotate-1">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">01</span>
+            <span class="font-display text-display-lg-mobile text-ink uppercase" data-design-text-token="display-lg-mobile">HOME</span>
+          </span>
+          <span class="px-gutter-sm py-0.5 bg-paper-white border border-ink rounded-sm font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">ACTIVE</span>
+        </a>
+
+        <a href="#about" class="flex items-center justify-between min-h-[56px] px-gutter-md py-gutter-sm bg-paper-white text-ink border border-ink rounded-sm hover:bg-paper-muted">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">02</span>
+            <span class="font-display text-display-lg-mobile text-ink uppercase" data-design-text-token="display-lg-mobile">ABOUT</span>
+          </span>
+          <span class="material-symbols-outlined text-title-md text-ink-soft" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <a href="#case-study" class="flex items-center justify-between min-h-[56px] px-gutter-md py-gutter-sm bg-paper-white text-ink border border-ink rounded-sm hover:bg-paper-muted">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">03</span>
+            <span class="font-display text-display-lg-mobile text-ink uppercase" data-design-text-token="display-lg-mobile">CASE STUDY</span>
+          </span>
+          <span class="material-symbols-outlined text-title-md text-ink-soft" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <a href="#playground" class="flex items-center justify-between min-h-[56px] px-gutter-md py-gutter-sm bg-paper-white text-ink border border-ink rounded-sm hover:bg-paper-muted">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">04</span>
+            <span class="font-display text-display-lg-mobile text-ink uppercase" data-design-text-token="display-lg-mobile">PLAYGROUND</span>
+          </span>
+          <span class="material-symbols-outlined text-title-md text-ink-soft" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <a href="#contact" class="flex items-center justify-between min-h-[56px] px-gutter-md py-gutter-sm bg-ink text-on-ink border border-ink rounded-sm paper-shadow mt-gutter-xs">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-on-ink" data-design-text-token="mono-sm">05</span>
+            <span class="font-display text-display-lg-mobile text-on-ink uppercase" data-design-text-token="display-lg-mobile">CONTACT</span>
+          </span>
+          <span class="material-symbols-outlined text-title-md text-on-ink" aria-hidden="true">chat_bubble_outline</span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- BOTTOM STICKY NOTE & SOCIAL PLACEHOLDERS -->
+    <footer class="px-gutter-md pb-gutter-xl pt-gutter-md flex flex-col gap-gutter-md">
+      <div class="bg-pink text-on-pink border border-ink rounded-sm p-gutter-md paper-shadow rotate-1 relative">
+        <div class="tape-strip w-14 h-4 -rotate-2 mx-auto -mt-5 mb-gutter-xs" aria-hidden="true"></div>
+        <span class="font-mono text-mono-sm uppercase block text-ink" data-design-text-token="mono-sm">CURRENTLY BUILDING</span>
+        <span class="font-hand text-hand-md text-ink" data-design-text-token="hand-md">Pendar, Stock Opname &amp; Fuel Track</span>
+      </div>
+
+      <div class="flex items-center justify-between pt-gutter-xs border-t border-ink/20">
+        <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">GitHub [placeholder]</span>
+        <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">LinkedIn [placeholder]</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

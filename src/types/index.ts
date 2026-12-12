@@ -13,9 +13,9 @@ export interface Profile {
 }
 
 export type ProjectCategory =
-  | "Sistem & Cloud"
-  | "Publik & Bisnis"
-  | "Produk Mandiri";
+  | "Systems & Cloud"
+  | "Public & Business"
+  | "Independent Product";
 
 export interface Project {
   slug: string;

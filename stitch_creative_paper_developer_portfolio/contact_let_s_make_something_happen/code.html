@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — R. Creative Software Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D1D1B',
+        'on-primary': '#F8F7F1',
+        'paper': '#F8F7F1',
+        'on-paper': '#1D1D1B',
+        'paper-white': '#FFFDF8',
+        'on-paper-white': '#1D1D1B',
+        'paper-muted': '#F0EEE5',
+        'on-paper-muted': '#1D1D1B',
+        'ink': '#1D1D1B',
+        'on-ink': '#F8F7F1',
+        'ink-soft': '#5D5B55',
+        'rule': '#DCE1DC',
+        'yellow': '#F4D35E',
+        'on-yellow': '#1D1D1B',
+        'mint': '#BFE3D0',
+        'on-mint': '#1D1D1B',
+        'pink': '#F2B8C6',
+        'on-pink': '#1D1D1B',
+        'sky': '#B9D2F2',
+        'on-sky': '#1D1D1B',
+        'blue': '#4666B0',
+        'on-blue': '#FFFDF8',
+        'coral': '#F19A7A',
+        'on-coral': '#1D1D1B',
+        'success': '#4D8A69',
+        'on-success': '#151414',
+        'danger': '#C64E4E',
+        'on-danger': '#FFFEFA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'hand': ['"Caveat"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '0.95', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '1.0', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '1.05', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '1.15', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '1.25', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.25', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.25', letterSpacing: '0.3px', fontWeight: '500' }],
+        'hand-lg': ['24px', { lineHeight: '1.2', letterSpacing: '0px', fontWeight: '600' }],
+        'hand-md': ['20px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'hand-sm': ['16px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '1.4', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.35', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'paper-lift': '180ms',
+        'note-shift': '220ms',
+        'page-enter': '320ms',
+      },
+      transitionDelay: {
+        'paper-lift': '0ms',
+        'note-shift': '0ms',
+        'page-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'paper-lift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'note-shift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'page-enter': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Caveat:wght@500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .paper-ruled {
+      background-color: #F8F7F1;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(105, 125, 120, 0.12) 32px
+      );
+    }
+    .paper-shadow {
+      box-shadow: 3px 5px 0 rgba(29, 29, 27, 0.10);
+    }
+    .paper-shadow-lg {
+      box-shadow: 6px 10px 0 rgba(29, 29, 27, 0.12);
+    }
+    .paper-shadow-hover:hover {
+      box-shadow: 6px 9px 0 rgba(29, 29, 27, 0.15);
+    }
+    .tape-strip {
+      background-color: rgba(244, 211, 94, 0.72);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+    .tape-mint {
+      background-color: rgba(191, 227, 208, 0.78);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-on-paper paper-ruled font-body antialiased selection:bg-yellow selection:text-on-yellow">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. GLOBAL NAVIGATION (Shell Parity with Home, About, Case Study & Playground) -->
+    <header class="sticky top-0 z-30 bg-paper border-b border-ink">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">NOTEBOOK / VOL. 01</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-md">
+          <a href="../home/Home.html" class="px-gutter-sm py-gutter-xs text-ink hover:bg-paper-muted rounded-sm font-mono text-mono-sm uppercase transition-colors duration-paper-lift" data-design-text-token="mono-sm">HOME</a>
+          <span class="text-ink-soft font-mono text-mono-sm" aria-hidden="true">/</span>
+          <a href="../about/About.html" class="px-gutter-sm py-gutter-xs text-ink hover:bg-paper-muted rounded-sm font-mono text-mono-sm uppercase transition-colors duration-paper-lift" data-design-text-token="mono-sm">ABOUT</a>
+          <span class="text-ink-soft font-mono text-mono-sm" aria-hidden="true">/</span>
+          <a href="../case-study/CaseStudy.html" class="px-gutter-sm py-gutter-xs text-ink hover:bg-paper-muted rounded-sm font-mono text-mono-sm uppercase transition-colors duration-paper-lift" data-design-text-token="mono-sm">CASE STUDY</a>
+          <span class="text-ink-soft font-mono text-mono-sm" aria-hidden="true">/</span>
+          <a href="../playground/Playground.html" class="px-gutter-sm py-gutter-xs text-ink hover:bg-paper-muted rounded-sm font-mono text-mono-sm uppercase transition-colors duration-paper-lift" data-design-text-token="mono-sm">PLAYGROUND</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#top" aria-current="page" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs bg-yellow text-on-yellow border border-ink rounded-sm paper-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span class="w-1.5 h-1.5 rounded-full bg-ink" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">CONTACT</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl pt-gutter-xl pb-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <span class="px-gutter-md py-gutter-xs bg-sky text-on-sky border border-ink rounded-sm font-mono text-mono-sm uppercase -rotate-1 paper-shadow" data-design-text-token="mono-sm">
+            THE LAST PAGE — PAGE 06
+          </span>
+          <span class="font-hand text-hand-lg text-blue rotate-1" data-design-text-token="hand-lg">Don&#39;t be shy!</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <div class="lg:col-span-8">
+            <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-ink uppercase tracking-wide text-balance mb-gutter-md" data-design-text-token="display-xl">
+              GOT <span class="inline-block px-gutter-sm bg-yellow text-on-yellow border border-ink -rotate-1 paper-shadow">SOMETHING IN MIND</span>?
+            </h1>
+            <p class="font-body text-body-lg text-ink-soft max-w-prose border-l-2 border-coral pl-gutter-md text-pretty" data-design-text-token="body-lg">
+              Have a project, an interesting idea, or just want to say hello? I&#39;d love to hear from you.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col lg:items-end gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm bg-paper-white border border-dashed border-ink/60 rounded-sm px-gutter-md py-gutter-sm rotate-1 paper-shadow">
+              <span class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">Your next idea starts here.</span>
+              <svg viewBox="0 0 32 24" class="w-7 h-5 shrink-0" aria-hidden="true">
+                <path d="M 3 16 Q 14 4 27 12" fill="none" stroke="#4666B0" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M 22 7 L 28 12 L 21 16" fill="none" stroke="#4666B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MAIN CONTENT: CONTACT FORM (LEFT) + AVAILABILITY & DIRECT CONTACT (RIGHT) -->
+      <section class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl pb-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column (7 cols): Paper-Inspired Contact Form -->
+          <div class="lg:col-span-7 bg-paper-white border border-ink rounded-sm p-gutter-lg lg:p-gutter-xl paper-shadow-lg relative">
+            <div class="tape-strip w-24 h-4 -rotate-2 absolute -top-2 left-gutter-xl" aria-hidden="true"></div>
+
+            <!-- Form Header & Prototype State Switcher -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-ink/20 pb-gutter-md mb-gutter-lg">
+              <div>
+                <span class="font-mono text-mono-sm text-ink-soft uppercase block" data-design-text-token="mono-sm">NOTEBOOK MESSAGE SHEET</span>
+                <h2 class="font-headline text-headline-md text-ink uppercase" data-design-text-token="headline-md">WRITE A NOTE</h2>
+              </div>
+
+              <!-- Interactive Prototype State Preview Controls -->
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Preview form states">
+                <button type="button" data-form-state="default" class="state-btn px-gutter-xs py-0.5 bg-yellow text-on-yellow border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">DEFAULT</button>
+                <button type="button" data-form-state="error" class="state-btn px-gutter-xs py-0.5 bg-paper text-ink border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">ERROR</button>
+                <button type="button" data-form-state="loading" class="state-btn px-gutter-xs py-0.5 bg-paper text-ink border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">LOADING</button>
+                <button type="button" data-form-state="success" class="state-btn px-gutter-xs py-0.5 bg-paper text-ink border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">SUCCESS</button>
+              </div>
+            </div>
+
+            <form id="contact-form" class="flex flex-col gap-gutter-md" novalidate>
+              <!-- YOUR NAME -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">YOUR NAME</span>
+                <input id="field-name" type="text" placeholder="How should I call you?" class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-paper text-ink placeholder:text-ink-soft border border-ink rounded-sm font-body text-body-md focus:bg-paper-white focus:border-ink focus:ring-2 focus:ring-yellow focus:outline-none">
+                <span id="error-name" role="alert" class="hidden items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-danger text-on-danger border border-ink rounded-sm font-body text-body-sm" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                  <span>Please enter your name before sending.</span>
+                </span>
+              </label>
+
+              <!-- YOUR EMAIL -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">YOUR EMAIL</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-ink-soft text-title-md pointer-events-none">mail</span>
+                  <input id="field-email" type="email" placeholder="you@domain.com" inputmode="email" class="w-full min-h-[44px] pl-11 pr-gutter-md py-gutter-sm bg-paper text-ink placeholder:text-ink-soft border border-ink rounded-sm font-body text-body-md focus:bg-paper-white focus:border-ink focus:ring-2 focus:ring-yellow focus:outline-none">
+                </div>
+                <span class="font-body text-body-sm text-ink-soft" data-design-text-token="body-sm">I&#39;ll use this only to reply to your message.</span>
+                <span id="error-email" role="alert" class="hidden items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-danger text-on-danger border border-ink rounded-sm font-body text-body-sm" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                  <span>Please enter a valid email address.</span>
+                </span>
+              </label>
+
+              <!-- WHAT'S THIS ABOUT? -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">WHAT&#39;S THIS ABOUT?</span>
+                <select id="field-subject" class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-paper text-ink border border-ink rounded-sm font-body text-body-md focus:bg-paper-white focus:border-ink focus:ring-2 focus:ring-yellow focus:outline-none">
+                  <option value="Project Collaboration">Project Collaboration</option>
+                  <option value="Freelance Opportunity">Freelance Opportunity</option>
+                  <option value="Website Development">Website Development</option>
+                  <option value="Just Saying Hello">Just Saying Hello</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+
+              <!-- TELL ME A LITTLE MORE -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">TELL ME A LITTLE MORE</span>
+                <textarea id="field-message" rows="5" placeholder="Share a quick overview of your idea, project, or question..." class="w-full px-gutter-md py-gutter-sm bg-paper text-ink placeholder:text-ink-soft border border-ink rounded-sm font-body text-body-md focus:bg-paper-white focus:border-ink focus:ring-2 focus:ring-yellow focus:outline-none"></textarea>
+                <span class="font-body text-body-sm text-ink-soft" data-design-text-token="body-sm">Visual prototype form — no live backend submission yet.</span>
+              </label>
+
+              <!-- Success Banner (Hidden by default) -->
+              <div id="form-success-banner" role="status" class="hidden items-start gap-gutter-sm p-gutter-md bg-mint text-on-mint border border-ink rounded-sm paper-shadow">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <div>
+                  <span class="font-mono text-mono-sm uppercase block" data-design-text-token="mono-sm">NOTE RECEIVED (PROTOTYPE PREVIEW)</span>
+                  <p class="font-body text-body-sm text-on-mint" data-design-text-token="body-sm">Thanks for writing! Once connected to a form handler, your message will land straight in my inbox.</p>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+                <button id="submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-sm bg-ink text-on-ink border border-ink rounded-sm paper-shadow paper-shadow-hover transition-transform duration-paper-lift ease-paper-lift hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                  <span id="submit-btn-label" class="font-body text-label-lg uppercase" data-design-text-token="label-lg">SEND MY MESSAGE →</span>
+                </button>
+
+                <span class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">Always happy to read a good note.</span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column (5 cols): Availability Sticky Note + Direct Contact -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+
+            <!-- 5. AVAILABILITY NOTE (Sticky-Note Composition) -->
+            <div class="bg-yellow border border-ink rounded-sm p-gutter-lg paper-shadow-lg relative rotate-1">
+              <div class="tape-mint w-20 h-4 -rotate-3 absolute -top-2 left-gutter-lg" aria-hidden="true"></div>
+              <span class="inline-block px-gutter-sm py-0.5 bg-paper-white border border-ink rounded-sm font-mono text-mono-sm text-ink uppercase mb-gutter-sm" data-design-text-token="mono-sm">
+                STATUS NOTE
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink uppercase mb-gutter-sm" data-design-text-token="headline-lg">
+                OPEN TO INTERESTING IDEAS.
+              </h2>
+              <p class="font-body text-body-md text-on-yellow text-pretty" data-design-text-token="body-md">
+                I&#39;m always interested in exploring meaningful projects, creative collaborations, and opportunities to build something useful.
+              </p>
+            </div>
+
+            <!-- 4. DIRECT CONTACT -->
+            <div class="bg-paper-white border border-ink rounded-sm p-gutter-lg paper-shadow flex flex-col gap-gutter-md">
+              <div class="border-b border-ink/20 pb-gutter-sm">
+                <span class="font-mono text-mono-sm text-ink-soft uppercase block mb-gutter-xs" data-design-text-token="mono-sm">DIRECT CHANNELS</span>
+                <h2 class="font-headline text-headline-md text-ink uppercase" data-design-text-token="headline-md">
+                  OR JUST REACH OUT DIRECTLY.
+                </h2>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm bg-paper border border-ink/40 rounded-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-ink" aria-hidden="true">alternate_email</span>
+                    <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">EMAIL</span>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 bg-paper-white border border-dashed border-ink/60 rounded-sm font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">[email@placeholder]</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm bg-paper border border-ink/40 rounded-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-ink" aria-hidden="true">code</span>
+                    <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">GITHUB</span>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 bg-paper-white border border-dashed border-ink/60 rounded-sm font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">[github.com/placeholder]</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm bg-paper border border-ink/40 rounded-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-ink" aria-hidden="true">badge</span>
+                    <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">LINKEDIN</span>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 bg-paper-white border border-dashed border-ink/60 rounded-sm font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">[linkedin.com/in/placeholder]</span>
+                </div>
+              </div>
+
+              <span class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">Links ready to be wired up when published.</span>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. GLOBAL FOOTER (Shell Parity with Home, About, Case Study & Playground) -->
+    <footer class="bg-paper-muted border-t border-ink">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+          <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">© 2026 R. — Independent Software Developer</span>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-md">
+          <a href="../home/Home.html" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">HOME</a>
+          <a href="../about/About.html" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">ABOUT</a>
+          <a href="../case-study/CaseStudy.html" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">CASE STUDY</a>
+          <a href="../playground/Playground.html" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">PLAYGROUND</a>
+          <a href="#top" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">CONTACT</a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">GitHub [placeholder]</span>
+          <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">LinkedIn [placeholder]</span>
+          <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">Email [placeholder]</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const stateBtns = document.querySelectorAll('.state-btn');
+      const form = document.getElementById('contact-form');
+      const nameInput = document.getElementById('field-name');
+      const emailInput = document.getElementById('field-email');
+      const errorName = document.getElementById('error-name');
+      const errorEmail = document.getElementById('error-email');
+      const successBanner = document.getElementById('form-success-banner');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitLabel = document.getElementById('submit-btn-label');
+
+      function applyState(state) {
+        stateBtns.forEach((b) => {
+          const active = b.getAttribute('data-form-state') === state;
+          b.classList.toggle('bg-yellow', active);
+          b.classList.toggle('text-on-yellow', active);
+          b.classList.toggle('bg-paper', !active);
+          b.classList.toggle('text-ink', !active);
+        });
+
+        const isError = state === 'error';
+        const isLoading = state === 'loading';
+        const isSuccess = state === 'success';
+
+        errorName.classList.toggle('hidden', !isError);
+        errorName.classList.toggle('inline-flex', isError);
+        errorEmail.classList.toggle('hidden', !isError);
+        errorEmail.classList.toggle('inline-flex', isError);
+
+        nameInput.classList.toggle('border-2', isError);
+        nameInput.classList.toggle('border-danger', isError);
+        nameInput.classList.toggle('border-ink', !isError);
+        emailInput.classList.toggle('border-2', isError);
+        emailInput.classList.toggle('border-danger', isError);
+        emailInput.classList.toggle('border-ink', !isError);
+
+        successBanner.classList.toggle('hidden', !isSuccess);
+        successBanner.classList.toggle('flex', isSuccess);
+
+        submitBtn.disabled = isLoading;
+        submitLabel.textContent = isLoading ? 'SENDING NOTE...' : 'SEND MY MESSAGE \u2192';
+      }
+
+      stateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyState(btn.getAttribute('data-form-state')));
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!nameInput.value.trim() || !emailInput.value.trim()) {
+          applyState('error');
+        } else {
+          applyState('success');
+        }
+      });
+    })();
+  </script>
+
+
+
+</body></html>

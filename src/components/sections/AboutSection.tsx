@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
@@ -102,6 +103,12 @@ export function AboutSection({
                 </p>
               ))}
             </div>
+            <Link
+              href="/about"
+              className="mt-6 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
+            >
+              Selengkapnya tentang saya ↗
+            </Link>
           </div>
 
           <div

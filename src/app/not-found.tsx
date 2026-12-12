@@ -1,26 +1,23 @@
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (
-    <main
-      id="main-content"
-      className="min-h-dvh flex items-center justify-center px-6 pt-24 pb-16"
-    >
-      <div className="max-w-md w-full rounded-2xl border border-border bg-surface p-8 text-center">
-        <p className="font-mono text-xs text-accent mb-2">404 / HALAMAN</p>
-        <h1 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl font-semibold text-foreground mb-3">
-          Halaman tidak ditemukan
-        </h1>
-        <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-          Alamat yang Anda tuju tidak tersedia atau sudah dipindahkan.
+    <main id="main-content" className="page-main not-found-main">
+      <div className="not-found-content">
+        <p className="eyebrow">404 / Page not found</p>
+        <h1 className="editorial-heading">This page isn’t here.</h1>
+        <p className="body-copy">
+          The address may have changed or the page may no longer be available.
         </p>
-        <Link
-          href="/"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-accent text-accent-foreground px-6 py-3 min-h-11 text-sm font-medium transition-opacity hover:opacity-95"
-        >
-          <ArrowLeft size={16} weight="bold" aria-hidden="true" />
-          Kembali ke Beranda
+        <Link href="/" className="button button-dark">
+          <ArrowLeft size={16} aria-hidden="true" /> Back to Home
         </Link>
       </div>
     </main>

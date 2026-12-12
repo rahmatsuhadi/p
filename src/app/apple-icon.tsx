@@ -15,15 +15,15 @@ export default function AppleIcon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#0C0E12",
+        backgroundColor: "#F7F4EE",
         fontFamily: "sans-serif",
         fontSize: "96px",
         fontWeight: 700,
         letterSpacing: "-0.04em",
       }}
     >
-      <span style={{ color: "#F3F5F8" }}>M</span>
-      <span style={{ color: "#F26B3A" }}>.</span>
+      <span style={{ color: "#22231F" }}>R</span>
+      <span style={{ color: "#72503E" }}>.</span>
     </div>,
     size,
   );

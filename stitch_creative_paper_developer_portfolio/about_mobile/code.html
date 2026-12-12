@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — R. Creative Software Developer Portfolio (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D1D1B',
+        'on-primary': '#F8F7F1',
+        'paper': '#F8F7F1',
+        'on-paper': '#1D1D1B',
+        'paper-white': '#FFFDF8',
+        'on-paper-white': '#1D1D1B',
+        'paper-muted': '#F0EEE5',
+        'on-paper-muted': '#1D1D1B',
+        'ink': '#1D1D1B',
+        'on-ink': '#F8F7F1',
+        'ink-soft': '#5D5B55',
+        'rule': '#DCE1DC',
+        'yellow': '#F4D35E',
+        'on-yellow': '#1D1D1B',
+        'mint': '#BFE3D0',
+        'on-mint': '#1D1D1B',
+        'pink': '#F2B8C6',
+        'on-pink': '#1D1D1B',
+        'sky': '#B9D2F2',
+        'on-sky': '#1D1D1B',
+        'blue': '#4666B0',
+        'on-blue': '#FFFDF8',
+        'coral': '#F19A7A',
+        'on-coral': '#1D1D1B',
+        'success': '#4D8A69',
+        'on-success': '#151414',
+        'danger': '#C64E4E',
+        'on-danger': '#FFFEFA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'hand': ['"Caveat"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '0.95', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '1.0', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '1.05', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '1.15', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '1.25', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.25', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.25', letterSpacing: '0.3px', fontWeight: '500' }],
+        'hand-lg': ['24px', { lineHeight: '1.2', letterSpacing: '0px', fontWeight: '600' }],
+        'hand-md': ['20px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'hand-sm': ['16px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '1.4', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.35', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'paper-lift': '180ms',
+        'note-shift': '220ms',
+        'page-enter': '320ms',
+      },
+      transitionDelay: {
+        'paper-lift': '0ms',
+        'note-shift': '0ms',
+        'page-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'paper-lift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'note-shift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'page-enter': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Caveat:wght@500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .paper-ruled {
+      background-color: #F8F7F1;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(105, 125, 120, 0.12) 32px
+      );
+    }
+    .paper-shadow {
+      box-shadow: 3px 5px 0 rgba(29, 29, 27, 0.10);
+    }
+    .paper-shadow-lg {
+      box-shadow: 5px 8px 0 rgba(29, 29, 27, 0.12);
+    }
+    .tape-strip {
+      background-color: rgba(244, 211, 94, 0.72);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-paper text-on-paper paper-ruled font-body antialiased selection:bg-yellow selection:text-on-yellow">
+
+  <div class="min-h-[884px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. COMPACT MOBILE NOTEBOOK HEADER -->
+    <header class="sticky top-0 z-30 bg-paper border-b border-ink">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-gutter-xs">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+          <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">ABOUT</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#contact" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm bg-paper-white border border-ink rounded-sm font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-yellow border border-ink" aria-hidden="true"></span>
+            <span>CONTACT</span>
+          </a>
+          <button type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-11 h-11 bg-yellow text-on-yellow border border-ink rounded-sm paper-shadow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. PAGE HEADER -->
+      <section class="px-gutter-md pt-gutter-lg pb-gutter-xl">
+        <span class="inline-block px-gutter-sm py-0.5 bg-mint text-on-mint border border-ink rounded-sm font-mono text-mono-sm uppercase -rotate-1 paper-shadow mb-gutter-sm" data-design-text-token="mono-sm">
+          GET TO KNOW ME — PAGE 02
+        </span>
+        <h1 class="font-display text-display-xl-mobile text-ink uppercase tracking-wide text-balance mb-gutter-sm" data-design-text-token="display-xl-mobile">
+          SO, WHO&#39;S <span class="inline-block px-gutter-xs bg-yellow text-on-yellow border border-ink -rotate-1">BEHIND</span> THE CODE?
+        </h1>
+        <p class="font-body text-body-md text-ink-soft border-l-2 border-coral pl-gutter-md text-pretty" data-design-text-token="body-md">
+          Just a developer who enjoys turning ideas into things people can actually use.
+        </p>
+      </section>
+
+      <!-- 3. PERSONAL INTRODUCTION -->
+      <section class="px-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex justify-center">
+          <article class="relative bg-paper-white border border-ink rounded-sm p-gutter-sm pb-gutter-md paper-shadow-lg -rotate-1 w-64">
+            <div class="tape-strip w-16 h-4 rotate-2 mx-auto -mt-5 mb-gutter-xs" aria-hidden="true"></div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAexmLbATvjSccZzO4oLJvwrKuLo5xTJcNHYpRU5Efl12iVdLvSdNmCPGuA9Bic5m9zLTKF9aeU8bBMy4mNEt_zblcCkzJhnruDVmiDKGHu6mRm6HeyJ_q9oWBWKvQH-LmXSgnFOq7sFv2Xo48Kcs0Ynymq4E1Iv7cRtcENM5RY__12XEV6K7y-4It4oBTqNwDNd9gN9pq_2Qht_D0QNnxYLl_PKBn195tHjikONkwF5qZXK-hsDihHAcA" alt="Casual portrait of the developer at a sunlit studio desk" class="w-full h-56 object-cover object-top rounded-sm border border-ink/20 mb-gutter-xs">
+            <p class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">curious mind, practical hands</p>
+          </article>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-lg-mobile text-ink uppercase" data-design-text-token="headline-lg-mobile">
+            HELLO, I&#39;M A SOFTWARE DEVELOPER.
+          </h2>
+          <p class="font-body text-body-md text-ink text-pretty" data-design-text-token="body-md">
+            I&#39;m someone who enjoys exploring ideas and turning them into functional digital experiences. I like building web applications, solving practical problems, and experimenting with technologies that help bring ideas to life.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. MY MINDSET -->
+      <section class="px-gutter-md pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+        <span class="font-mono text-mono-sm uppercase text-ink-soft" data-design-text-token="mono-sm">MY MINDSET</span>
+        <h2 class="font-display text-display-lg-mobile text-ink uppercase" data-design-text-token="display-lg-mobile">HOW I SEE DEVELOPMENT.</h2>
+
+        <article class="bg-yellow text-on-yellow border border-ink rounded-sm p-gutter-md paper-shadow -rotate-1">
+          <span class="font-mono text-mono-sm uppercase block mb-gutter-xs" data-design-text-token="mono-sm">01 — BUILD WITH PURPOSE</span>
+          <p class="font-body text-body-md text-ink" data-design-text-token="body-md">I enjoy creating things that solve real problems, not just things that look good.</p>
+        </article>
+
+        <article class="bg-paper-white border border-ink rounded-sm p-gutter-md paper-shadow rotate-1">
+          <span class="inline-block px-gutter-xs py-0.5 bg-mint text-on-mint border border-ink rounded-sm font-mono text-mono-sm uppercase mb-gutter-xs" data-design-text-token="mono-sm">02 — ALWAYS EXPERIMENT</span>
+          <p class="font-body text-body-md text-ink-soft" data-design-text-token="body-md">Trying new ideas, exploring technologies, and learning through building.</p>
+        </article>
+
+        <article class="bg-sky/35 border border-ink rounded-sm p-gutter-md paper-shadow">
+          <span class="font-mono text-mono-sm uppercase text-ink block mb-gutter-xs" data-design-text-token="mono-sm">03 — DETAILS MATTER</span>
+          <p class="font-body text-body-md text-ink" data-design-text-token="body-md">Good experiences come from thoughtful decisions, from the smallest interaction to the overall system.</p>
+        </article>
+      </section>
+
+      <!-- 5. WHAT I ENJOY BUILDING -->
+      <section class="px-gutter-md pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-end justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-lg-mobile text-ink uppercase" data-design-text-token="headline-lg-mobile">THINGS I LIKE TO BUILD.</h2>
+          <span class="font-hand text-hand-sm text-blue -rotate-1" data-design-text-token="hand-sm">4 areas</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <article class="bg-paper-white border border-ink rounded-sm p-gutter-sm paper-shadow -rotate-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-gutter-xs py-0.5 bg-yellow text-on-yellow border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">01</span>
+              <svg width="22" height="18" viewBox="0 0 28 24" fill="none" stroke="#1D1D1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="24" height="18" rx="1.5" fill="#FFFDF8"></rect>
+                <path d="M2 8.5h24M7 13l3 2.5L7 18M13 18h6"></path>
+              </svg>
+            </div>
+            <h3 class="font-body text-label-md text-ink" data-design-text-token="label-md">Web Applications</h3>
+            <span class="font-hand text-hand-sm text-blue" data-design-text-token="hand-sm">browser-first</span>
+          </article>
+
+          <article class="bg-sky/25 border border-ink rounded-sm p-gutter-sm paper-shadow rotate-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">02</span>
+              <svg width="20" height="18" viewBox="0 0 26 24" fill="none" stroke="#1D1D1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="2" width="20" height="20" rx="1.5" fill="#FFFDF8"></rect>
+                <path d="M7 8h12M7 12.5h12M7 17h7"></path>
+              </svg>
+            </div>
+            <h3 class="font-body text-label-md text-ink" data-design-text-token="label-md">Business Systems</h3>
+            <span class="font-hand text-hand-sm text-blue" data-design-text-token="hand-sm">clear workflows</span>
+          </article>
+
+          <article class="bg-mint/45 border border-ink rounded-sm p-gutter-sm paper-shadow rotate-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-gutter-xs py-0.5 bg-paper-white border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">03</span>
+              <svg width="20" height="18" viewBox="0 0 26 24" fill="none" stroke="#1D1D1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="9" height="9" rx="1.5" fill="#FFFDF8"></rect>
+                <rect x="14" y="4" width="9" height="9" rx="1.5" fill="#F4D35E"></rect>
+                <rect x="3" y="15" width="20" height="6" rx="1.5" fill="#FFFDF8"></rect>
+              </svg>
+            </div>
+            <h3 class="font-body text-label-md text-ink" data-design-text-token="label-md">Digital Products</h3>
+            <span class="font-hand text-hand-sm text-blue" data-design-text-token="hand-sm">real habits</span>
+          </article>
+
+          <article class="bg-pink/35 border border-ink rounded-sm p-gutter-sm paper-shadow -rotate-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">04</span>
+              <svg width="20" height="18" viewBox="0 0 26 24" fill="none" stroke="#1D1D1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 4l6 15 2.5-5.5L19 11 5 4z" fill="#FFFDF8"></path>
+                <path d="M19 5l2-2M22 9h2"></path>
+              </svg>
+            </div>
+            <h3 class="font-body text-label-md text-ink" data-design-text-token="label-md">Interactive UI</h3>
+            <span class="font-hand text-hand-sm text-ink bg-yellow/80 px-gutter-xs self-start" data-design-text-token="hand-sm">the fun part!</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. MY TOOLBOX — CREATIVE NOTEBOOK INDEX -->
+      <section class="px-gutter-md pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-end justify-between gap-gutter-sm">
+          <h2 class="font-display text-display-lg-mobile text-ink uppercase" data-design-text-token="display-lg-mobile">MY TOOLBOX.</h2>
+          <span class="font-hand text-hand-sm text-blue rotate-1" data-design-text-token="hand-sm">notebook index</span>
+        </div>
+
+        <div class="bg-paper-white border border-ink rounded-sm p-gutter-md paper-shadow -rotate-1">
+          <div class="flex items-center justify-between mb-gutter-sm pb-gutter-xs border-b border-dashed border-ink/30">
+            <span class="inline-block px-gutter-xs py-0.5 bg-yellow text-on-yellow border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">01 // FRONTEND</span>
+            <span class="font-hand text-hand-sm text-blue" data-design-text-token="hand-sm">UI &amp; motion</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-0.5 bg-yellow/40 border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">React</span>
+            <span class="px-gutter-sm py-0.5 bg-paper border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Next.js</span>
+            <span class="px-gutter-sm py-0.5 bg-sky/35 border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Tailwind CSS</span>
+            <span class="px-gutter-sm py-0.5 bg-paper-muted border border-ink/50 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">shadcn/ui</span>
+            <span class="px-gutter-sm py-0.5 bg-pink/35 border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Framer Motion</span>
+          </div>
+        </div>
+
+        <div class="bg-paper-white border border-ink rounded-sm p-gutter-md paper-shadow rotate-1">
+          <div class="flex items-center justify-between mb-gutter-sm pb-gutter-xs border-b border-dashed border-ink/30">
+            <span class="inline-block px-gutter-xs py-0.5 bg-mint text-on-mint border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">02 // BACKEND</span>
+            <span class="font-hand text-hand-sm text-blue" data-design-text-token="hand-sm">logic &amp; data</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-0.5 bg-coral/35 border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Laravel</span>
+            <span class="px-gutter-sm py-0.5 bg-paper border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">PHP</span>
+            <span class="px-gutter-sm py-0.5 bg-mint/45 border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">API Development</span>
+          </div>
+        </div>
+
+        <div class="bg-paper-white border border-ink rounded-sm p-gutter-md paper-shadow -rotate-1">
+          <div class="flex items-center justify-between mb-gutter-sm pb-gutter-xs border-b border-dashed border-ink/30">
+            <span class="inline-block px-gutter-xs py-0.5 bg-sky text-on-sky border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">03 // WORKFLOW</span>
+            <span class="font-hand text-hand-sm text-blue" data-design-text-token="hand-sm">daily tools</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-0.5 bg-paper border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Git</span>
+            <span class="px-gutter-sm py-0.5 bg-paper-muted border border-ink/50 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">GitHub</span>
+            <span class="px-gutter-sm py-0.5 bg-yellow/35 border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Vercel</span>
+            <span class="px-gutter-sm py-0.5 bg-sky/35 border border-ink rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">CodeMirror 6</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. DEVELOPMENT JOURNEY — PERSONAL DEVELOPMENT LOG -->
+      <section class="px-gutter-md pt-gutter-md pb-gutter-xl">
+        <div class="flex items-end justify-between gap-gutter-sm mb-gutter-md">
+          <h2 class="font-headline text-headline-lg-mobile text-ink uppercase" data-design-text-token="headline-lg-mobile">THE JOURNEY IS STILL GOING.</h2>
+          <span class="font-hand text-hand-sm text-blue -rotate-1" data-design-text-token="hand-sm">dev log</span>
+        </div>
+
+        <ol class="flex flex-col gap-gutter-md">
+          <li class="bg-paper-white border border-ink rounded-sm p-gutter-sm paper-shadow -rotate-1">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span class="px-gutter-xs py-0.5 bg-paper-muted border border-ink/40 rounded-sm font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">LOG 01</span>
+              <span class="font-hand text-hand-sm text-blue" data-design-text-token="hand-sm">early curiosity</span>
+            </div>
+            <p class="font-body text-body-md text-ink" data-design-text-token="body-md">First experiments with code.</p>
+          </li>
+
+          <li class="bg-paper-white border border-ink rounded-sm p-gutter-sm paper-shadow rotate-1">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span class="px-gutter-xs py-0.5 bg-mint text-on-mint border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">LOG 02</span>
+              <span class="font-hand text-hand-sm text-blue" data-design-text-token="hand-sm">learning the web</span>
+            </div>
+            <p class="font-body text-body-md text-ink" data-design-text-token="body-md">Exploring web development.</p>
+          </li>
+
+          <li class="bg-sky/25 border border-ink rounded-sm p-gutter-sm paper-shadow -rotate-1">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span class="px-gutter-xs py-0.5 bg-paper-white border border-ink rounded-sm font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">LOG 03</span>
+              <span class="font-hand text-hand-sm text-blue" data-design-text-token="hand-sm">making useful tools</span>
+            </div>
+            <p class="font-body text-body-md text-ink" data-design-text-token="body-md">Building real-world applications.</p>
+          </li>
+
+          <li class="bg-yellow text-on-yellow border border-ink rounded-sm p-gutter-sm paper-shadow-lg rotate-1 relative">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span class="px-gutter-xs py-0.5 bg-paper-white border border-ink rounded-sm font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">NOW // ACTIVE</span>
+              <span class="font-hand text-hand-sm text-ink" data-design-text-token="hand-sm">still writing this</span>
+            </div>
+            <p class="font-body text-body-md text-ink" data-design-text-token="body-md">Current experiments and projects.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 8. PERSONAL NOTE -->
+      <section class="px-gutter-md pt-gutter-md pb-gutter-xl">
+        <div class="bg-paper-white border border-ink rounded-sm p-gutter-lg paper-shadow relative">
+          <div class="tape-strip w-16 h-4 -rotate-2 mx-auto -mt-6 mb-gutter-sm" aria-hidden="true"></div>
+          <h2 class="font-headline text-headline-md text-ink uppercase mb-gutter-xs" data-design-text-token="headline-md">STILL LEARNING. STILL BUILDING.</h2>
+          <p class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">
+            I don&#39;t believe the process of becoming a better developer ever really ends. There&#39;s always something new to explore, improve, or create.
+          </p>
+        </div>
+      </section>
+
+      <!-- 9. CONTACT CTA -->
+      <section id="contact" class="px-gutter-md pt-gutter-md pb-gutter-xl">
+        <div class="bg-paper-white border border-ink rounded-sm p-gutter-lg paper-shadow-lg text-center flex flex-col items-center gap-gutter-md">
+          <h2 class="font-display text-display-lg-mobile text-ink uppercase text-balance" data-design-text-token="display-lg-mobile">LET&#39;S BUILD SOMETHING INTERESTING.</h2>
+          <p class="font-body text-body-md text-ink-soft text-pretty" data-design-text-token="body-md">
+            Have an idea or want to collaborate? I&#39;d love to hear about it.
+          </p>
+          <a href="#contact-page" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm bg-ink text-on-ink border border-ink rounded-sm paper-shadow">
+            <span class="font-body text-label-lg uppercase" data-design-text-token="label-lg">GET IN TOUCH</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. COMPACT MOBILE FOOTER -->
+    <footer class="bg-paper-muted border-t border-ink px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+        <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">© 2026 R.</span>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap gap-gutter-md">
+        <a href="../home-mobile/HomeMobile.html" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">HOME</a>
+        <a href="#top" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">ABOUT</a>
+        <a href="#case-study" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">CASE STUDY</a>
+        <a href="#playground" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">PLAYGROUND</a>
+        <a href="#contact" class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">CONTACT</a>
+      </nav>
+      <div class="flex flex-wrap gap-gutter-md pt-gutter-xs border-t border-ink/20">
+        <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">GitHub [placeholder]</span>
+        <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">LinkedIn [placeholder]</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

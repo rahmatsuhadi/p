@@ -1,0 +1,650 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playground — R. Creative Software Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D1D1B',
+        'on-primary': '#F8F7F1',
+        'paper': '#F8F7F1',
+        'on-paper': '#1D1D1B',
+        'paper-white': '#FFFDF8',
+        'on-paper-white': '#1D1D1B',
+        'paper-muted': '#F0EEE5',
+        'on-paper-muted': '#1D1D1B',
+        'ink': '#1D1D1B',
+        'on-ink': '#F8F7F1',
+        'ink-soft': '#5D5B55',
+        'rule': '#DCE1DC',
+        'yellow': '#F4D35E',
+        'on-yellow': '#1D1D1B',
+        'mint': '#BFE3D0',
+        'on-mint': '#1D1D1B',
+        'pink': '#F2B8C6',
+        'on-pink': '#1D1D1B',
+        'sky': '#B9D2F2',
+        'on-sky': '#1D1D1B',
+        'blue': '#4666B0',
+        'on-blue': '#FFFDF8',
+        'coral': '#F19A7A',
+        'on-coral': '#1D1D1B',
+        'success': '#4D8A69',
+        'on-success': '#151414',
+        'danger': '#C64E4E',
+        'on-danger': '#FFFEFA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'hand': ['"Caveat"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '0.95', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '1.0', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '1.05', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '1.15', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '1.25', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.25', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.25', letterSpacing: '0.3px', fontWeight: '500' }],
+        'hand-lg': ['24px', { lineHeight: '1.2', letterSpacing: '0px', fontWeight: '600' }],
+        'hand-md': ['20px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'hand-sm': ['16px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '1.4', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.35', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'paper-lift': '180ms',
+        'note-shift': '220ms',
+        'page-enter': '320ms',
+      },
+      transitionDelay: {
+        'paper-lift': '0ms',
+        'note-shift': '0ms',
+        'page-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'paper-lift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'note-shift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'page-enter': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Caveat:wght@500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .paper-ruled {
+      background-color: #F8F7F1;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(105, 125, 120, 0.12) 32px
+      );
+    }
+    .paper-dot-grid {
+      background-color: #FFFDF8;
+      background-image: radial-gradient(rgba(29, 29, 27, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .paper-shadow {
+      box-shadow: 3px 5px 0 rgba(29, 29, 27, 0.10);
+    }
+    .paper-shadow-lg {
+      box-shadow: 6px 10px 0 rgba(29, 29, 27, 0.12);
+    }
+    .paper-shadow-hover:hover {
+      box-shadow: 6px 9px 0 rgba(29, 29, 27, 0.15);
+    }
+    .tape-strip {
+      background-color: rgba(244, 211, 94, 0.72);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+    .tape-mint {
+      background-color: rgba(191, 227, 208, 0.78);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-on-paper paper-ruled font-body antialiased selection:bg-yellow selection:text-on-yellow">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. GLOBAL NAVIGATION (Shell Parity with Home, About & Case Study) -->
+    <header class="sticky top-0 z-30 bg-paper border-b border-ink">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">NOTEBOOK / VOL. 01</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-md">
+          <a href="../home/Home.html" class="px-gutter-sm py-gutter-xs text-ink hover:bg-paper-muted rounded-sm font-mono text-mono-sm uppercase transition-colors duration-paper-lift" data-design-text-token="mono-sm">HOME</a>
+          <span class="text-ink-soft font-mono text-mono-sm" aria-hidden="true">/</span>
+          <a href="../about/About.html" class="px-gutter-sm py-gutter-xs text-ink hover:bg-paper-muted rounded-sm font-mono text-mono-sm uppercase transition-colors duration-paper-lift" data-design-text-token="mono-sm">ABOUT</a>
+          <span class="text-ink-soft font-mono text-mono-sm" aria-hidden="true">/</span>
+          <a href="../case-study/CaseStudy.html" class="px-gutter-sm py-gutter-xs text-ink hover:bg-paper-muted rounded-sm font-mono text-mono-sm uppercase transition-colors duration-paper-lift" data-design-text-token="mono-sm">CASE STUDY</a>
+          <span class="text-ink-soft font-mono text-mono-sm" aria-hidden="true">/</span>
+          <a href="#top" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-yellow text-on-yellow border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-ink" aria-hidden="true"></span>
+            <span>PLAYGROUND</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs bg-paper-white text-ink border border-ink rounded-sm hover:bg-yellow hover:text-on-yellow transition-colors duration-paper-lift ease-paper-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">CONTACT</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. PLAYGROUND HERO (Creative Notebook Desk Composition) -->
+      <section class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl pt-gutter-xl pb-section">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="px-gutter-md py-gutter-xs bg-pink text-on-pink border border-ink rounded-sm font-mono text-mono-sm uppercase -rotate-1 paper-shadow" data-design-text-token="mono-sm">
+              EXPERIMENT LOG — PAGE 05
+            </span>
+            <span class="px-gutter-sm py-gutter-xs bg-paper-white border border-ink rounded-sm font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">
+              CREATIVE LAB / SANDBOX
+            </span>
+          </div>
+          <span class="font-hand text-hand-lg text-blue rotate-1" data-design-text-token="hand-lg">Things I&#39;m exploring.</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left: Editorial Title + Handwritten Margin Notes -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div>
+              <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-ink uppercase tracking-wide text-balance mb-gutter-md" data-design-text-token="display-xl">
+                LET&#39;S <span class="inline-block px-gutter-sm bg-yellow text-on-yellow border border-ink -rotate-1 paper-shadow">PLAY</span> WITH IDEAS.
+              </h1>
+              <p class="font-body text-body-lg text-ink-soft max-w-prose border-l-2 border-coral pl-gutter-md text-pretty" data-design-text-token="body-lg">
+                Not everything starts as a project. Some things start with curiosity, a random idea, or just a little experiment.
+              </p>
+            </div>
+
+            <!-- Handwritten Annotations Cluster -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <div class="bg-paper-white border border-dashed border-ink/60 rounded-sm px-gutter-md py-gutter-sm -rotate-1 paper-shadow">
+                <span class="font-hand text-hand-md text-ink block" data-design-text-token="hand-md">Made out of curiosity.</span>
+              </div>
+              <div class="bg-yellow/80 border border-ink rounded-sm px-gutter-md py-gutter-sm rotate-1 paper-shadow">
+                <span class="font-hand text-hand-md text-on-yellow block" data-design-text-token="hand-md">Sometimes it works. Sometimes it doesn&#39;t.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Playful Notebook Desk Collage (Sketches, Code Snippet & Stickers) -->
+          <div class="lg:col-span-5 relative pt-gutter-sm">
+            <!-- Main Sketch Sheet -->
+            <div class="bg-paper-white border border-ink rounded-sm p-gutter-md paper-shadow-lg relative">
+              <div class="tape-strip w-20 h-4 -rotate-3 absolute -top-2 left-gutter-lg" aria-hidden="true"></div>
+              <div class="flex items-center justify-between border-b border-ink/20 pb-gutter-xs mb-gutter-sm">
+                <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">SKETCHBOOK // 00</span>
+                <span class="px-gutter-xs py-0.5 bg-mint text-on-mint border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">WIP</span>
+              </div>
+
+              <!-- Geometric Generative Sketch SVG -->
+              <div class="paper-dot-grid border border-ink/30 rounded-sm p-gutter-md mb-gutter-sm">
+                <svg viewBox="0 0 320 140" class="w-full h-auto" aria-hidden="true">
+                  <rect x="16" y="16" width="68" height="68" fill="#F4D35E" stroke="#1D1D1B" stroke-width="1.5" transform="rotate(-4 50 50)"></rect>
+                  <circle cx="152" cy="68" r="40" fill="#BFE3D0" stroke="#1D1D1B" stroke-width="1.5"></circle>
+                  <circle cx="152" cy="68" r="18" fill="#FFFDF8" stroke="#1D1D1B" stroke-width="1.5" stroke-dasharray="4 3"></circle>
+                  <polygon points="240,22 296,112 206,104" fill="#B9D2F2" stroke="#1D1D1B" stroke-width="1.5"></polygon>
+                  <path d="M 52 96 Q 110 132 190 92 T 292 48" fill="none" stroke="#4666B0" stroke-width="2" stroke-dasharray="5 4"></path>
+                  <circle cx="292" cy="48" r="4" fill="#F19A7A" stroke="#1D1D1B" stroke-width="1.5"></circle>
+                </svg>
+              </div>
+
+              <!-- Tiny Code Fragment -->
+              <div class="bg-ink text-on-ink rounded-sm p-gutter-sm font-mono text-mono-sm">
+                <div class="flex items-center justify-between text-yellow mb-gutter-xs">
+                  <span data-design-text-token="mono-sm">sketch.js</span>
+                  <span data-design-text-token="mono-sm">60fps</span>
+                </div>
+                <div class="text-on-ink/90" data-design-text-token="mono-sm">const t = frame * 0.016;</div>
+                <div class="text-on-ink/90" data-design-text-token="mono-sm">drawOrbit(cx, cy, Math.sin(t));</div>
+              </div>
+            </div>
+
+            <!-- Small Overlapping Sticker Note -->
+            <div class="hidden sm:inline-flex items-center gap-gutter-xs bg-sky text-on-sky border border-ink rounded-sm px-gutter-sm py-gutter-xs paper-shadow -rotate-2 absolute -bottom-4 -left-4">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">science</span>
+              <span class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">OPEN SANDBOX</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EXPERIMENT CATEGORIES (Paper-Style Interactive Filter Tabs) -->
+      <section aria-label="Experiment categories" class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl pb-gutter-xl">
+        <div class="bg-paper-muted border border-ink rounded-sm p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter experiments by category">
+            <button type="button" data-filter="all" aria-pressed="true" class="exp-filter-tab inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs bg-yellow text-on-yellow border border-ink rounded-sm font-mono text-mono-sm uppercase paper-shadow transition-colors duration-paper-lift" data-design-text-token="mono-sm">
+              ALL EXPERIMENTS
+            </button>
+            <button type="button" data-filter="creative-coding" aria-pressed="false" class="exp-filter-tab inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs bg-paper-white text-ink border border-ink rounded-sm font-mono text-mono-sm uppercase hover:bg-paper transition-colors duration-paper-lift" data-design-text-token="mono-sm">
+              CREATIVE CODING
+            </button>
+            <button type="button" data-filter="ui-explorations" aria-pressed="false" class="exp-filter-tab inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs bg-paper-white text-ink border border-ink rounded-sm font-mono text-mono-sm uppercase hover:bg-paper transition-colors duration-paper-lift" data-design-text-token="mono-sm">
+              UI EXPLORATIONS
+            </button>
+            <button type="button" data-filter="animations" aria-pressed="false" class="exp-filter-tab inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs bg-paper-white text-ink border border-ink rounded-sm font-mono text-mono-sm uppercase hover:bg-paper transition-colors duration-paper-lift" data-design-text-token="mono-sm">
+              ANIMATIONS
+            </button>
+            <button type="button" data-filter="prototypes" aria-pressed="false" class="exp-filter-tab inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs bg-paper-white text-ink border border-ink rounded-sm font-mono text-mono-sm uppercase hover:bg-paper transition-colors duration-paper-lift" data-design-text-token="mono-sm">
+              PROTOTYPES
+            </button>
+          </div>
+
+          <span id="exp-filter-status" class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">
+            SHOWING 04 / 04 CATEGORIES
+          </span>
+        </div>
+      </section>
+
+      <!-- 4. EXPERIMENT GALLERY (Varied Editorial Layout — Editable Placeholder Slots) -->
+      <section class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl pb-section flex flex-col gap-section">
+
+        <!-- 01 // CREATIVE CODING (Wide Notebook Sheet) -->
+        <article data-category="creative-coding" class="exp-item bg-paper-white border border-ink rounded-sm p-gutter-lg lg:p-gutter-xl paper-shadow-lg relative">
+          <div class="tape-strip w-24 h-4 -rotate-2 absolute -top-2 left-gutter-xl" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-0.5 bg-mint text-on-mint border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">
+                  01 // CREATIVE CODING
+                </span>
+                <span class="px-gutter-sm py-0.5 bg-paper-muted border border-dashed border-ink/60 rounded-sm font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">
+                  EDITABLE SLOT
+                </span>
+              </div>
+
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink uppercase text-balance" data-design-text-token="headline-lg">
+                GENERATIVE CANVAS &amp; THREE.JS STUDIES
+              </h2>
+
+              <p class="font-body text-body-md text-ink-soft text-pretty" data-design-text-token="body-md">
+                A dedicated space for generative graphics, interactive shapes, canvas experiments, and Three.js explorations.
+              </p>
+
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs bg-paper border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Generative graphics</span>
+                <span class="px-gutter-sm py-gutter-xs bg-paper border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Interactive shapes</span>
+                <span class="px-gutter-sm py-gutter-xs bg-paper border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Canvas experiments</span>
+                <span class="px-gutter-sm py-gutter-xs bg-paper border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Three.js explorations</span>
+              </div>
+
+              <div class="pt-gutter-xs flex items-center justify-between border-t border-ink/20">
+                <span class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">[Placeholder: drop live canvas sketch here]</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="bg-ink text-on-ink border border-ink rounded-sm p-gutter-md paper-shadow">
+                <div class="flex items-center justify-between border-b border-on-ink/20 pb-gutter-xs mb-gutter-sm">
+                  <span class="font-mono text-mono-sm text-yellow uppercase" data-design-text-token="mono-sm">CANVAS PREVIEW // [SLOT 01]</span>
+                  <span class="font-mono text-mono-sm text-on-ink/70 uppercase" data-design-text-token="mono-sm">AWAITING EXPERIMENT</span>
+                </div>
+                <svg viewBox="0 0 520 220" class="w-full h-auto" aria-hidden="true">
+                  <g stroke="#F8F7F1" stroke-opacity="0.14" stroke-width="1">
+                    <line x1="0" y1="55" x2="520" y2="55"></line>
+                    <line x1="0" y1="110" x2="520" y2="110"></line>
+                    <line x1="0" y1="165" x2="520" y2="165"></line>
+                    <line x1="130" y1="0" x2="130" y2="220"></line>
+                    <line x1="260" y1="0" x2="260" y2="220"></line>
+                    <line x1="390" y1="0" x2="390" y2="220"></line>
+                  </g>
+                  <path d="M 30 140 C 110 40, 190 190, 260 100 C 330 20, 410 170, 490 85" fill="none" stroke="#F4D35E" stroke-width="2.5"></path>
+                  <path d="M 30 165 C 120 75, 200 195, 275 118 C 350 45, 420 175, 490 110" fill="none" stroke="#BFE3D0" stroke-width="1.5" stroke-dasharray="6 4"></path>
+                  <circle cx="145" cy="108" r="24" fill="none" stroke="#F2B8C6" stroke-width="2"></circle>
+                  <circle cx="260" cy="100" r="7" fill="#F4D35E"></circle>
+                  <circle cx="385" cy="108" r="32" fill="none" stroke="#B9D2F2" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 & 03 // ASYMMETRIC SPLIT: UI EXPLORATIONS + ANIMATION LAB -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- 02 // UI EXPLORATIONS (7 cols) -->
+          <article data-category="ui-explorations" class="exp-item lg:col-span-7 bg-paper-white border border-ink rounded-sm p-gutter-lg paper-shadow flex flex-col justify-between gap-gutter-md relative">
+            <div class="tape-mint w-20 h-4 rotate-2 absolute -top-2 right-gutter-lg" aria-hidden="true"></div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <span class="px-gutter-sm py-0.5 bg-sky text-on-sky border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">
+                  02 // UI EXPLORATIONS
+                </span>
+                <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">EDITABLE SLOT</span>
+              </div>
+
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink uppercase text-balance" data-design-text-token="headline-lg">
+                INTERFACE CONCEPTS &amp; MICRO-INTERACTIONS
+              </h2>
+
+              <p class="font-body text-body-md text-ink-soft text-pretty" data-design-text-token="body-md">
+                Experiments around component ergonomics, layout explorations, and small tactile interface details.
+              </p>
+            </div>
+
+            <!-- Editable UI Study Frame -->
+            <div class="paper-dot-grid border border-ink/40 rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">COMPONENT STUDY // [SLOT 02]</span>
+                <span class="px-gutter-xs py-0.5 bg-yellow text-on-yellow border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">DRAFT</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="bg-paper-white border border-ink rounded-sm p-gutter-sm">
+                  <span class="font-mono text-mono-sm text-ink-soft block mb-gutter-xs" data-design-text-token="mono-sm">MICRO-INTERACTION</span>
+                  <div class="h-3 w-20 bg-yellow border border-ink rounded-full"></div>
+                </div>
+                <div class="bg-paper-white border border-ink rounded-sm p-gutter-sm">
+                  <span class="font-mono text-mono-sm text-ink-soft block mb-gutter-xs" data-design-text-token="mono-sm">LAYOUT GRID</span>
+                  <div class="grid grid-cols-3 gap-gutter-xs">
+                    <div class="h-3 bg-mint border border-ink/60 rounded-sm"></div>
+                    <div class="h-3 bg-sky border border-ink/60 rounded-sm"></div>
+                    <div class="h-3 bg-pink border border-ink/60 rounded-sm"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-ink/20">
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 bg-paper border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Interface concepts</span>
+                <span class="px-gutter-xs py-0.5 bg-paper border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Component experiments</span>
+              </div>
+              <span class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">[Add UI prototype link]</span>
+            </div>
+          </article>
+
+          <!-- 03 // ANIMATION LAB (5 cols) -->
+          <article data-category="animations" class="exp-item lg:col-span-5 bg-paper-muted border border-ink rounded-sm p-gutter-lg paper-shadow flex flex-col justify-between gap-gutter-md relative">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <span class="px-gutter-sm py-0.5 bg-pink text-on-pink border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">
+                  03 // ANIMATION LAB
+                </span>
+                <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">EDITABLE SLOT</span>
+              </div>
+
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink uppercase text-balance" data-design-text-token="headline-lg">
+                MOTION &amp; SVG STUDIES
+              </h2>
+
+              <p class="font-body text-body-md text-ink-soft text-pretty" data-design-text-token="body-md">
+                Motion studies, SVG animation, character animation, and interaction timing experiments.
+              </p>
+            </div>
+
+            <!-- Motion Curve Study Graphic -->
+            <div class="bg-paper-white border border-ink rounded-sm p-gutter-md">
+              <div class="flex items-center justify-between mb-gutter-xs">
+                <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">EASING CURVE // [SLOT 03]</span>
+                <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">220ms</span>
+              </div>
+              <svg viewBox="0 0 240 100" class="w-full h-auto" aria-hidden="true">
+                <line x1="16" y1="84" x2="224" y2="84" stroke="#DCE1DC" stroke-width="1.5"></line>
+                <line x1="16" y1="16" x2="16" y2="84" stroke="#DCE1DC" stroke-width="1.5"></line>
+                <path d="M 16 84 C 65 84, 85 16, 224 16" fill="none" stroke="#1D1D1B" stroke-width="2.5"></path>
+                <circle cx="85" cy="16" r="4" fill="#F2B8C6" stroke="#1D1D1B" stroke-width="1.5"></circle>
+                <circle cx="224" cy="16" r="4" fill="#F4D35E" stroke="#1D1D1B" stroke-width="1.5"></circle>
+              </svg>
+            </div>
+
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs border-t border-ink/20">
+              <span class="px-gutter-xs py-0.5 bg-paper-white border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Motion studies</span>
+              <span class="px-gutter-xs py-0.5 bg-paper-white border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">SVG animation</span>
+              <span class="px-gutter-xs py-0.5 bg-paper-white border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Character animation</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- 04 // PROTOTYPES (Horizontal Index Sheet) -->
+        <article data-category="prototypes" class="exp-item bg-paper-white border border-ink rounded-sm p-gutter-lg lg:p-gutter-xl paper-shadow relative">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-0.5 bg-yellow text-on-yellow border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">
+                  04 // PROTOTYPES
+                </span>
+                <span class="px-gutter-sm py-0.5 bg-paper-muted border border-dashed border-ink/60 rounded-sm font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">
+                  UNFINISHED EXPLORATIONS
+                </span>
+              </div>
+
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink uppercase text-balance" data-design-text-token="headline-lg">
+                EARLY CONCEPTS &amp; ROUGH IDEAS
+              </h2>
+
+              <p class="font-body text-body-md text-ink-soft text-pretty" data-design-text-token="body-md">
+                A place for early product concepts, experimental interfaces, small functional ideas, and unfinished explorations before they ever become full case studies.
+              </p>
+
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs bg-paper border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Early product concepts</span>
+                <span class="px-gutter-sm py-gutter-xs bg-paper border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Experimental interfaces</span>
+                <span class="px-gutter-sm py-gutter-xs bg-paper border border-ink/40 rounded-sm font-mono text-mono-sm text-ink" data-design-text-token="mono-sm">Small functional ideas</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-paper border border-dashed border-ink rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">PROTO // SLOT A</span>
+                <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">[Prototype Concept]</h3>
+                <p class="font-body text-body-sm text-ink-soft" data-design-text-token="body-sm">Editable placeholder for an early functional test or rough UI flow.</p>
+              </div>
+              <div class="bg-paper border border-dashed border-ink rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">PROTO // SLOT B</span>
+                <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">[Unfinished Idea]</h3>
+                <p class="font-body text-body-sm text-ink-soft" data-design-text-token="body-sm">Editable placeholder for an experimental tool or interaction sketch.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- 5. FEATURED EXPERIMENT (Dominant Workbench Spread) -->
+      <section class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl pb-section">
+        <div class="bg-yellow border border-ink rounded-sm p-gutter-lg lg:p-gutter-xl paper-shadow-lg relative">
+          <div class="tape-mint w-24 h-5 -rotate-3 absolute -top-2.5 left-gutter-xl" aria-hidden="true"></div>
+          <div class="tape-mint w-24 h-5 rotate-3 absolute -top-2.5 right-gutter-xl" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="self-start px-gutter-sm py-0.5 bg-ink text-on-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">
+                FEATURED WORKBENCH
+              </span>
+
+              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-ink uppercase text-balance" data-design-text-token="display-lg">
+                CURRENTLY MESSING AROUND WITH...
+              </h2>
+
+              <p class="font-body text-body-lg text-on-yellow max-w-prose text-pretty" data-design-text-token="body-lg">
+                A little space for ideas that are still taking shape.
+              </p>
+
+              <div class="bg-paper-white border border-ink rounded-sm px-gutter-md py-gutter-sm -rotate-1 self-start paper-shadow">
+                <span class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">still figuring out the feel...</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="bg-paper-white border border-ink rounded-sm p-gutter-md lg:p-gutter-lg paper-shadow">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-ink/20 pb-gutter-sm mb-gutter-md">
+                  <span class="font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">ACTIVE SANDBOX // [FEATURED SLOT]</span>
+                  <span class="px-gutter-sm py-0.5 bg-mint text-on-mint border border-ink rounded-sm font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">IN PROGRESS</span>
+                </div>
+
+                <!-- Interactive-feeling Workbench Sketch Canvas -->
+                <div class="paper-dot-grid border border-ink/40 rounded-sm p-gutter-lg flex flex-col items-center justify-center gap-gutter-md min-h-[220px] text-center">
+                  <svg viewBox="0 0 260 90" class="w-64 h-auto" aria-hidden="true">
+                    <rect x="20" y="18" width="52" height="52" rx="4" fill="#B9D2F2" stroke="#1D1D1B" stroke-width="1.5"></rect>
+                    <path d="M 80 44 L 112 44" stroke="#1D1D1B" stroke-width="1.5" stroke-dasharray="4 3"></path>
+                    <circle cx="136" cy="44" r="22" fill="#F4D35E" stroke="#1D1D1B" stroke-width="1.5"></circle>
+                    <path d="M 164 44 L 196 44" stroke="#1D1D1B" stroke-width="1.5" stroke-dasharray="4 3"></path>
+                    <polygon points="222,18 248,68 198,68" fill="#F2B8C6" stroke="#1D1D1B" stroke-width="1.5"></polygon>
+                  </svg>
+                  <p class="font-body text-body-sm text-ink-soft max-w-md" data-design-text-token="body-sm">
+                    [Editable featured experiment area — ready for an interactive canvas, prototype embed, or current study notes.]
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CLOSING NOTE / CONTACT CTA -->
+      <section id="contact" class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl pb-section-lg">
+        <div class="bg-paper-white border border-ink rounded-sm p-gutter-xl lg:p-section paper-shadow-lg text-center flex flex-col items-center gap-gutter-md relative rotate-1 max-w-4xl mx-auto">
+          <div class="tape-strip w-24 h-5 -rotate-6 absolute -top-2.5 left-gutter-xl" aria-hidden="true"></div>
+          <div class="tape-strip w-24 h-5 rotate-6 absolute -top-2.5 right-gutter-xl" aria-hidden="true"></div>
+
+          <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-ink uppercase text-balance" data-design-text-token="display-lg">
+            WANT TO EXPERIMENT TOGETHER?
+          </h2>
+
+          <p class="font-body text-body-lg text-ink-soft max-w-prose text-pretty" data-design-text-token="body-lg">
+            If an idea, prototype, or interaction study caught your eye, I&#39;d love to chat about it.
+          </p>
+
+          <a href="#contact-page" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-sm bg-ink text-on-ink border border-ink rounded-sm paper-shadow paper-shadow-hover transition-transform duration-paper-lift ease-paper-lift hover:-translate-y-0.5">
+            <span class="font-body text-label-lg uppercase" data-design-text-token="label-lg">LET&#39;S TALK</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. GLOBAL FOOTER (Shell Parity with Home, About & Case Study) -->
+    <footer class="bg-paper-muted border-t border-ink">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+          <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">© 2026 R. — Independent Software Developer</span>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-md">
+          <a href="../home/Home.html" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">HOME</a>
+          <a href="../about/About.html" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">ABOUT</a>
+          <a href="../case-study/CaseStudy.html" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">CASE STUDY</a>
+          <a href="#top" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">PLAYGROUND</a>
+          <a href="#contact" class="font-mono text-mono-sm text-ink uppercase hover:underline underline-offset-4" data-design-text-token="mono-sm">CONTACT</a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">GitHub [placeholder]</span>
+          <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">LinkedIn [placeholder]</span>
+          <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">Email [placeholder]</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.exp-filter-tab');
+      const items = document.querySelectorAll('.exp-item');
+      const status = document.getElementById('exp-filter-status');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+
+          tabs.forEach((t) => {
+            const isActive = t === tab;
+            t.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            t.classList.toggle('bg-yellow', isActive);
+            t.classList.toggle('text-on-yellow', isActive);
+            t.classList.toggle('paper-shadow', isActive);
+            t.classList.toggle('bg-paper-white', !isActive);
+            t.classList.toggle('text-ink', !isActive);
+          });
+
+          let visibleCount = 0;
+          items.forEach((item) => {
+            const match = filter === 'all' || item.getAttribute('data-category') === filter;
+            item.classList.toggle('hidden', !match);
+            if (match) visibleCount += 1;
+          });
+
+          if (status) {
+            status.textContent = `SHOWING 0${visibleCount} / 04 CATEGORIES`;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Lost in the Notebook | R. Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D1D1B',
+        'on-primary': '#F8F7F1',
+        'paper': '#F8F7F1',
+        'on-paper': '#1D1D1B',
+        'paper-white': '#FFFDF8',
+        'on-paper-white': '#1D1D1B',
+        'paper-muted': '#F0EEE5',
+        'on-paper-muted': '#1D1D1B',
+        'ink': '#1D1D1B',
+        'on-ink': '#F8F7F1',
+        'ink-soft': '#5D5B55',
+        'rule': '#DCE1DC',
+        'yellow': '#F4D35E',
+        'on-yellow': '#1D1D1B',
+        'mint': '#BFE3D0',
+        'on-mint': '#1D1D1B',
+        'pink': '#F2B8C6',
+        'on-pink': '#1D1D1B',
+        'sky': '#B9D2F2',
+        'on-sky': '#1D1D1B',
+        'blue': '#4666B0',
+        'on-blue': '#FFFDF8',
+        'coral': '#F19A7A',
+        'on-coral': '#1D1D1B',
+        'success': '#4D8A69',
+        'on-success': '#151414',
+        'danger': '#C64E4E',
+        'on-danger': '#FFFEFA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'hand': ['"Caveat"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '0.95', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '1.0', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '1.05', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '1.15', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '1.25', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.25', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.25', letterSpacing: '0.3px', fontWeight: '500' }],
+        'hand-lg': ['24px', { lineHeight: '1.2', letterSpacing: '0px', fontWeight: '600' }],
+        'hand-md': ['20px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'hand-sm': ['16px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '1.4', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.35', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'paper-lift': '180ms',
+        'note-shift': '220ms',
+        'page-enter': '320ms',
+      },
+      transitionDelay: {
+        'paper-lift': '0ms',
+        'note-shift': '0ms',
+        'page-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'paper-lift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'note-shift': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'page-enter': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Caveat:wght@500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .paper-ruled {
+      background-color: #F8F7F1;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(105, 125, 120, 0.12) 32px
+      );
+    }
+    .paper-shadow {
+      box-shadow: 3px 5px 0 rgba(29, 29, 27, 0.10);
+    }
+    .paper-shadow-lg {
+      box-shadow: 6px 10px 0 rgba(29, 29, 27, 0.12);
+    }
+    .paper-shadow-hover:hover {
+      box-shadow: 6px 9px 0 rgba(29, 29, 27, 0.15);
+    }
+    .tape-strip {
+      background-color: rgba(244, 211, 94, 0.72);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+    .tape-mint {
+      background-color: rgba(191, 227, 208, 0.78);
+      border: 1px solid rgba(29, 29, 27, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-paper text-on-paper paper-ruled font-body antialiased selection:bg-yellow selection:text-on-yellow">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. SIMPLIFIED NOTEBOOK HEADER -->
+    <header class="sticky top-0 z-30 bg-paper border-b border-ink">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">NOTEBOOK / VOL. 01</span>
+        </a>
+
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs bg-paper-white text-ink border border-ink rounded-sm hover:bg-yellow hover:text-on-yellow transition-colors duration-paper-lift">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+          <span class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">RETURN HOME</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. MAIN 404 COMPOSITION -->
+    <main class="flex-1 flex items-center">
+      <section class="max-w-[1240px] w-full mx-auto px-gutter-lg lg:px-gutter-xl py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left Column (7 cols): Oversized 404, Headline, Copy & CTAs -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-md py-gutter-xs bg-pink text-on-pink border border-ink rounded-sm font-mono text-mono-sm uppercase -rotate-1 paper-shadow" data-design-text-token="mono-sm">
+                PAGE NOT FOUND
+              </span>
+              <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">
+                INDEX // PG. ???
+              </span>
+            </div>
+
+            <!-- Oversized 404 Primary Visual Element -->
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-block px-gutter-lg py-gutter-sm bg-yellow text-on-yellow border-2 border-ink rounded-sm font-display text-display-xl leading-none -rotate-1 paper-shadow-lg" data-design-text-token="display-xl">
+                404
+              </span>
+              <span class="font-hand text-hand-lg text-blue rotate-2" data-design-text-token="hand-lg">
+                Even developers get lost sometimes.
+              </span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-ink uppercase tracking-wide text-balance" data-design-text-token="display-lg">
+              UH OH... WHERE DID THAT PAGE GO?
+            </h1>
+
+            <p class="font-body text-body-lg text-ink-soft max-w-prose border-l-2 border-coral pl-gutter-md text-pretty" data-design-text-token="body-lg">
+              Looks like this page wandered off somewhere. Maybe it never existed, or maybe the link took a wrong turn.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="../home/Home.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-sm bg-ink text-on-ink border border-ink rounded-sm paper-shadow paper-shadow-hover transition-transform duration-paper-lift ease-paper-lift hover:-translate-y-0.5">
+                <span class="font-body text-label-lg uppercase" data-design-text-token="label-lg">BACK TO HOMEPAGE →</span>
+              </a>
+
+              <a href="../case-study/CaseStudy.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-sm bg-paper-white text-ink border border-ink rounded-sm paper-shadow hover:bg-yellow hover:text-on-yellow transition-colors duration-paper-lift">
+                <span class="font-body text-label-lg uppercase" data-design-text-token="label-lg">EXPLORE MY WORK</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column (5 cols): Handcrafted Missing Notebook Page Illustration -->
+          <div class="lg:col-span-5 relative">
+            <div class="bg-paper-white border border-ink rounded-sm p-gutter-lg paper-shadow-lg relative rotate-1">
+              <div class="tape-strip w-24 h-4 -rotate-3 absolute -top-2 left-gutter-xl" aria-hidden="true"></div>
+              <div class="tape-mint w-20 h-4 rotate-2 absolute -top-2 right-gutter-lg" aria-hidden="true"></div>
+
+              <div class="flex items-center justify-between border-b border-ink/20 pb-gutter-xs mb-gutter-md">
+                <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">MISSING SHEET // ???</span>
+                <span class="px-gutter-xs py-0.5 bg-paper-muted border border-ink/50 rounded-sm font-mono text-mono-sm text-ink uppercase" data-design-text-token="mono-sm">TORN OUT</span>
+              </div>
+
+              <!-- Handcrafted Missing Page & Magnifying Glass SVG -->
+              <div class="bg-paper border border-dashed border-ink/60 rounded-sm p-gutter-md mb-gutter-md">
+                <svg viewBox="0 0 320 220" class="w-full h-auto" aria-hidden="true">
+                  <!-- Dashed missing sheet silhouette -->
+                  <path d="M 55 24 L 210 24 L 210 155 L 185 166 L 160 152 L 135 168 L 110 154 L 82 167 L 55 156 Z" fill="#FFFDF8" stroke="#1D1D1B" stroke-width="1.5" stroke-dasharray="6 4"></path>
+                  <!-- Ruled lines inside missing page -->
+                  <line x1="75" y1="56" x2="188" y2="56" stroke="#DCE1DC" stroke-width="1.5"></line>
+                  <line x1="75" y1="80" x2="188" y2="80" stroke="#DCE1DC" stroke-width="1.5"></line>
+                  <line x1="75" y1="104" x2="160" y2="104" stroke="#DCE1DC" stroke-width="1.5"></line>
+                  <!-- Hand-drawn wandering path leading nowhere -->
+                  <path d="M 30 185 Q 95 198 135 145 T 235 125" fill="none" stroke="#4666B0" stroke-width="2" stroke-dasharray="5 4"></path>
+                  <text x="242" y="129" font-family="Caveat, cursive" font-size="22" fill="#4666B0">?</text>
+                  <!-- Magnifying glass searching -->
+                  <circle cx="215" cy="84" r="34" fill="#F4D35E" fill-opacity="0.35" stroke="#1D1D1B" stroke-width="2.5"></circle>
+                  <line x1="239" y1="109" x2="274" y2="144" stroke="#1D1D1B" stroke-width="5" stroke-linecap="round"></line>
+                  <circle cx="206" cy="75" r="5" fill="#FFFDF8"></circle>
+                </svg>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-hand text-hand-md text-blue" data-design-text-token="hand-md">checked every margin...</span>
+                <span class="px-gutter-xs py-0.5 bg-yellow border border-ink rounded-sm font-mono text-mono-sm text-on-yellow uppercase" data-design-text-token="mono-sm">ERR: 404</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. SIMPLIFIED PORTFOLIO FOOTER -->
+    <footer class="bg-paper-muted border-t border-ink">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-on-ink border border-ink rounded-sm font-display text-headline-md leading-none pt-0.5" data-design-text-token="headline-md">R.</span>
+          <span class="font-mono text-mono-sm text-ink-soft" data-design-text-token="mono-sm">© 2026 R. — Independent Software Developer</span>
+        </div>
+        <span class="font-mono text-mono-sm text-ink-soft uppercase" data-design-text-token="mono-sm">CREATIVE PAPER NOTEBOOK</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

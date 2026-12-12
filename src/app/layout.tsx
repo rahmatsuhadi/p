@@ -1,64 +1,62 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Bricolage_Grotesque,
-  IBM_Plex_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Caveat, DM_Sans, DM_Serif_Display } from "next/font/google";
 import { ReadingProgress } from "@/components/animations/ReadingProgress";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { SectionReveals } from "@/components/animations/SectionReveals";
+import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
 import { getProfile, getSiteUrl } from "@/lib/data";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const dmSerif = DM_Serif_Display({
+  variable: "--font-dm-serif",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   display: "swap",
 });
 
-const ibmMono = IBM_Plex_Mono({
-  variable: "--font-ibm-mono",
+const caveat = Caveat({
+  variable: "--font-caveat",
   weight: ["400", "500"],
   subsets: ["latin"],
   display: "swap",
 });
 
 const siteUrl = getSiteUrl();
+const profile = getProfile();
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0C0E12" },
-    { media: "(prefers-color-scheme: light)", color: "#F6F7F9" },
-  ],
+  themeColor: "#F7F4EE",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Rahmat Suhadi | Frontend & Fullstack Developer",
+    default: "Rahmat Suhadi | Full-stack Developer in Yogyakarta",
     template: "%s | Rahmat Suhadi",
   },
   description:
-    "Portofolio Rahmat Suhadi, Frontend & Fullstack Developer di Yogyakarta. Membangun aplikasi web yang rapi dan cepat dengan React, Next.js, dan TypeScript.",
+    "Rahmat Suhadi is a Full-stack Developer in Yogyakarta focused on web applications, dashboards, business systems, and digital products.",
   authors: [{ name: "Rahmat Suhadi", url: siteUrl }],
   creator: "Rahmat Suhadi",
   publisher: "Rahmat Suhadi",
   keywords: [
     "Rahmat Suhadi",
+    "Software Developer",
     "Frontend Developer",
-    "Fullstack Developer",
+    "Full-stack Developer",
     "React",
     "Next.js",
     "Nuxt.js",
     "TypeScript",
     "Yogyakarta",
-    "Portofolio Web Developer",
+    "Software Developer Portfolio",
   ],
   robots: {
     index: true,
@@ -75,53 +73,44 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Rahmat Suhadi | Frontend & Fullstack Developer",
+    title: "Rahmat Suhadi | Full-stack Developer in Yogyakarta",
     description:
-      "Portofolio Rahmat Suhadi, Frontend & Fullstack Developer dari Yogyakarta yang berfokus pada pengembangan aplikasi web.",
+      "Web applications, dashboards, business systems, and digital products by Rahmat Suhadi in Yogyakarta, Indonesia.",
     type: "website",
-    locale: "id_ID",
+    locale: "en_US",
     url: siteUrl,
     siteName: "Rahmat Suhadi",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahmat Suhadi | Frontend & Fullstack Developer",
+    title: "Rahmat Suhadi | Full-stack Developer in Yogyakarta",
     description:
-      "Frontend & Fullstack Developer berbasis di Yogyakarta. Fokus di React, Next.js, Nuxt.js, dan TypeScript.",
+      "Full-stack Developer building web applications, dashboards, business systems, and digital products.",
   },
 };
-
-const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme='dark';}}catch(e){document.documentElement.dataset.theme='dark';}})();`;
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const profile = getProfile();
-
   return (
     <html
-      lang="id"
-      suppressHydrationWarning
-      className={`${bricolage.variable} ${jakarta.variable} ${ibmMono.variable} antialiased`}
+      lang="en"
+      className={`${dmSerif.variable} ${dmSans.variable} ${caveat.variable} antialiased`}
     >
-      <head>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static theme init script before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body className="min-h-dvh flex flex-col bg-background text-foreground">
-        <ThemeProvider>
-          <ReadingProgress />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-accent-foreground"
-          >
-            Loncat ke konten utama
-          </a>
-          <Navbar resumeUrl={profile.resumeUrl} />
-          {children}
-        </ThemeProvider>
+        <ReadingProgress />
+        <SectionReveals />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-accent-foreground"
+        >
+          Skip to main content
+        </a>
+        <Navbar />
+        {children}
+        <Footer profile={profile} />
       </body>
     </html>
   );

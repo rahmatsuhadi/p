@@ -1,47 +1,40 @@
 [
   {
-    "category": "Languages",
+    "category": "Frontend Engineering",
     "items": [
+      { "name": "React", "icon": "react" },
+      { "name": "Next.js", "icon": "nextdotjs" },
+      { "name": "Nuxt.js", "icon": "nuxtdotjs" },
       { "name": "TypeScript", "icon": "typescript" },
       { "name": "JavaScript", "icon": "javascript" },
-      { "name": "PHP", "icon": "php" },
-      { "name": "Python", "icon": "python" },
-      { "name": "SQL", "icon": null },
-      { "name": "HTML/CSS", "icon": "html5" }
+      { "name": "Tailwind CSS", "icon": "tailwindcss" },
+      { "name": "Vue.js", "icon": "vuedotjs" }
     ]
   },
   {
-    "category": "Frameworks",
+    "category": "Backend Development",
     "items": [
-      { "name": "Next.js", "icon": "nextdotjs" },
-      { "name": "React", "icon": "react" },
-      { "name": "Nuxt.js", "icon": "nuxtdotjs" },
       { "name": "Node.js", "icon": "nodedotjs" },
       { "name": "Laravel", "icon": "laravel" },
-      { "name": "Codeigniter", "icon": "codeigniter" },
-      { "name": "Express", "icon": "express" },
-      { "name": "Tailwind CSS", "icon": "tailwindcss" },
-      { "name": "Bootstrap CSS", "icon": "bootstrap" }
+      { "name": "PHP", "icon": "php" },
+      { "name": "REST API development & integration", "icon": null },
+      { "name": "Authentication & data management", "icon": null }
     ]
   },
   {
-    "category": "Databases",
+    "category": "Database & Infrastructure",
     "items": [
-      { "name": "PostgreSQL", "icon": "postgresql" },
-      { "name": "MongoDB", "icon": "mongodb" },
       { "name": "MySQL", "icon": "mysql" },
-      { "name": "Supabase", "icon": "supabase" }
+      { "name": "SQL", "icon": null },
+      { "name": "Database schema design & data modeling", "icon": null },
+      { "name": "Docker", "icon": "docker" },
+      { "name": "Vercel", "icon": "vercel" }
     ]
   },
   {
-    "category": "Tools",
+    "category": "Currently Exploring",
     "items": [
-      { "name": "Git", "icon": "git" },
-      { "name": "Docker", "icon": "docker" },
-      { "name": "Postman", "icon": "postman" },
-      { "name": "Vercel", "icon": "vercel" },
-      { "name": "Figma", "icon": "figma" },
-      { "name": "VS Code", "icon": "visualstudiocode" }
+      { "name": "Mobile application development", "icon": null }
     ]
   }
 ]

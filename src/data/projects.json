@@ -2,20 +2,20 @@
   {
     "slug": "khayangan-cloud-orchestrator",
     "name": "Khayangan",
-    "category": "Sistem & Cloud",
+    "category": "Cloud Platform",
     "featured": true,
-    "shortDescription": "Portal dashboard end-user untuk provisioning, kustomisasi spesifikasi, dan monitoring server/VPS cloud.",
-    "fullDescription": "Khayangan adalah ekosistem cloud hybrid multi-service (Core Infra, Reseller/Penjual, dan End-User). Berperan sebagai Frontend Engineer pada portal End-User, fokus membangun antarmuka mandiri bagi pelanggan untuk merancang spesifikasi server (CPU, RAM, Storage, OS), melakukan pemesanan VPS, serta memantau status VM mereka secara real-time.",
-    "position": "Frontend Engineer (End-User Portal)",
+    "shortDescription": "A customer portal for configuring cloud servers, placing orders, and monitoring virtual machines.",
+    "fullDescription": "Khayangan is a cloud platform with a customer portal for configuring virtual server resources, placing orders, and checking instance status. I worked on the end-user portal.",
+    "position": "Frontend Engineer, End-user Portal",
     "problems": [
-      "Pelanggan kesulitan mengonfigurasi dan memperkirakan kebutuhan spesifikasi VPS (kombinasi CPU, RAM, Storage, dan pilihan OS) secara transparan.",
-      "Tingginya ketergantungan pelanggan pada tim support/sales hanya untuk sekadar mengecek status dan detail instance server yang disewa.",
-      "Kebutuhan antarmuka yang reaktif dan interaktif untuk menangani kalkulasi harga dinamis berdasarkan resource yang dipilih."
+      "Customers needed a clearer way to choose CPU, memory, storage, and operating system options and understand how those choices affected the price.",
+      "Customers needed a dashboard for checking virtual machine details and status.",
+      "The configuration flow needed to validate changing resource selections before an order was submitted."
     ],
     "solutions": [
-      "Membangun interactive specification wizard berbasis Next.js untuk konfigurasi custom VPS dengan kalkulasi biaya instan.",
-      "Mengembangkan dashboard monitoring status instance VM (start, stop, reboot status) yang mengonsumsi REST API internal.",
-      "Mengimplementasikan state management dan validasi form dinamis untuk mencegah kesalahan input konfigurasi sebelum order disubmit."
+      "Built a Next.js configuration flow for custom virtual server specifications with immediate price calculation.",
+      "Built a customer dashboard for viewing virtual machine status through an internal REST API.",
+      "Added dynamic form validation and state management for server configuration and order details."
     ],
     "techStack": [
       "Next.js",
@@ -24,7 +24,7 @@
       "REST API Consumption",
       "Zustand"
     ],
-    "techStackReasons": "Next.js App Router dan TypeScript memastikan performa rendering cepat dan type-safety saat mengonsumsi schema response yang kompleks dari backend service. Tailwind CSS digunakan untuk merancang antarmuka dashboard modern yang rapi dan data-dense.",
+    "techStackReasons": "Next.js App Router and TypeScript were used for the portal and its typed API responses. Tailwind CSS supported the data-dense dashboard interface.",
     "screenshots": [
       "/images/projects/khayangan-1.webp",
       "/images/projects/khayangan-3.webp",
@@ -37,22 +37,22 @@
   },
   {
     "slug": "parisada-meet",
-    "name": "Parisada Meet Conference",
-    "category": "Sistem & Cloud",
+    "name": "Parisada Meet",
+    "category": "Real-time Application",
     "featured": true,
-    "shortDescription": "Platform video conference internal perusahaan berbasis LiveKit SFU dengan enkripsi data dan private recording.",
-    "fullDescription": "Parisada Meet adalah platform komunikasi audio-visual end-to-end internal untuk rapat strategis perusahaan. Mengembangkan sisi frontend (antarmuka meeting room interaktif) dan backend (orkestrasi LiveKit SFU server, room token authentication, serta penyimpanan recording privat) untuk mengeliminasi ketergantungan pada SaaS pihak ketiga.",
-    "position": "Fullstack Engineer",
+    "shortDescription": "An internal video meeting platform built with LiveKit SFU and private server-side recording.",
+    "fullDescription": "Parisada Meet is an internal video meeting platform. My recorded role covers full-stack work across the meeting interface and services for room access, scheduling, LiveKit SFU, and recording storage.",
+    "position": "Full-stack Engineer",
     "problems": [
-      "Biaya langganan SaaS video meeting pihak ketiga yang terus membengkak seiring pertumbuhan karyawan.",
-      "Isu privasi dan kepatuhan data sensitif perusahaan saat merekam rapat internal di cloud pihak ketiga.",
-      "Kebutuhan sistem autentikasi meeting yang terisolasi dan terhubung langsung dengan ekosistem akun internal."
+      "The project called for a video meeting experience tailored to internal meetings.",
+      "Meeting rooms needed access and scheduling tied to the organization’s account environment.",
+      "Recordings needed to be stored in private S3 storage."
     ],
     "solutions": [
-      "Membangun backend service untuk manajemen room token, validasi hak akses pengguna, dan penjadwalan meeting.",
-      "Mengintegrasikan LiveKit SFU SDK untuk streaming audio-video multi-partisipan dengan adaptive stream bitrate.",
-      "Merancang antarmuka ruang rapat interaktif lengkap dengan screen sharing, speaker indicator, layout grid dinamis, dan in-room chat.",
-      "Mengimplementasikan pipeline recording server-side yang otomatis menyimpan rekaman rapat ke private S3 storage."
+      "Built services for meeting scheduling, room tokens, and user access checks.",
+      "Integrated LiveKit SFU for multi-participant audio and video sessions.",
+      "Built meeting room controls for screen sharing, speaker indicators, dynamic participant layouts, and in-room chat.",
+      "Implemented a server-side recording flow that stores recordings in private S3 storage."
     ],
     "techStack": [
       "Next.js",
@@ -63,7 +63,7 @@
       "Tailwind CSS",
       "Zustand"
     ],
-    "techStackReasons": "LiveKit SFU dipilih karena jauh lebih scalable dan hemat bandwidth dibanding arsitektur WebRTC mesh. Next.js dan Node.js menyatukan frontend interaktif dan secure API backend untuk generate token serta orkestrasi room secara aman.",
+    "techStackReasons": "LiveKit SFU handles multi-participant audio and video. Next.js and Node.js support the interactive meeting interface and the services that manage rooms and access.",
     "screenshots": [
       "/images/projects/parisada-3.webp",
       "/images/projects/parisada-2.webp",
@@ -76,23 +76,23 @@
   {
     "slug": "taman-budaya-yogyakarta",
     "name": "Taman Budaya Yogyakarta Booking System",
-    "category": "Publik & Bisnis",
+    "category": "Public & Business",
     "featured": false,
-    "shortDescription": "Sistem reservasi dan pengelolaan penyewaan gedung seni publik berbasis web untuk Taman Budaya Yogyakarta.",
-    "fullDescription": "Digitalisasi sistem booking fasilitas dan gedung kesenian di Taman Budaya Yogyakarta. Mentransformasikan alur penyewaan yang sebelumnya manual dan offline menjadi sistem reservasi terpadu yang transparan, lengkap dengan verifikasi berkas dan approval bertingkat.",
-    "position": "Fullstack Web Developer",
+    "shortDescription": "A web reservation and facility management system for Taman Budaya Yogyakarta.",
+    "fullDescription": "A booking and facility management system for Taman Budaya Yogyakarta. It brings facility information, reservation requests, document checks, and approval steps into a web workflow.",
+    "position": "Full-stack Web Developer",
     "problems": [
-      "Website lama hanya bersifat katalog informasi statis tanpa kapabilitas pemesanan fasilitas secara digital.",
-      "Sering terjadi risiko double booking dan miskomunikasi jadwal akibat pencatatan reservasi manual via administrasi fisik.",
-      "Sulitnya melacak riwayat penyewaan, verifikasi pembayaran, dan pembuatan laporan pemanfaatan gedung."
+      "The previous website provided facility information but did not support online reservations.",
+      "Manual scheduling made it harder to track availability and avoid conflicting bookings.",
+      "Rental history, payment checks, and facility reports needed a clearer management flow."
     ],
     "solutions": [
-      "Membangun modul kalender reservasi interaktif yang memvalidasi ketersediaan jadwal gedung secara real-time.",
-      "Mengembangkan alur workflow pengajuan sewa, upload berkas persyaratan, validasi admin dinas, hingga penerbitan bukti pemesanan.",
-      "Menyediakan dashboard manajemen data penyewa dan rekap laporan pendapatan fasilitas untuk pengelola."
+      "Built an availability calendar that checks facility schedules.",
+      "Implemented rental requests, document uploads, administrative review, and booking confirmation.",
+      "Added management views for renter records and facility reports."
     ],
     "techStack": ["Yii2", "PHP", "Bootstrap", "MySQL", "jQuery"],
-    "techStackReasons": "Yii2 dipilih karena arsitektur MVC yang robust, ekosistem RBAC bawaan untuk membedakan hak akses admin/staf dinas, serta performa query builder yang stabil pada database relasional MySQL.",
+    "techStackReasons": "Yii2 provided the project’s MVC structure and role-based access controls for staff workflows, with MySQL for relational records.",
     "screenshots": [
       "/images/projects/tby-3.webp",
       "/images/projects/tby-1.webp",
@@ -105,23 +105,23 @@
   {
     "slug": "cde-construction-management",
     "name": "CDE: Common Data Environment",
-    "category": "Sistem & Cloud",
+    "category": "Real-time Application",
     "featured": true,
-    "shortDescription": "Modul File Manager dan approval workflow berkas konstruksi digital pada platform Common Data Environment.",
-    "fullDescription": "Platform CDE untuk sektor perencanaan dan pembangunan sipil. Berperan sebagai Frontend Engineer yang bertanggung jawab khusus membangun modul inti File Manager (tree view, manipulasi file, versioning) dan visualisasi alur persetujuan (approval workflow) gambar kerja lintas kontraktor, arsitek, dan pemilik proyek.",
-    "position": "Frontend Engineer (File Manager & Workflow Modules)",
+    "shortDescription": "File management and document approval workflows for construction project teams.",
+    "fullDescription": "A Common Data Environment for construction projects, where teams manage project files and review construction documents. I worked on the file manager and approval workflow modules.",
+    "position": "Frontend Engineer, File Manager and Workflow Modules",
     "problems": [
-      "Dokumen teknis dan gambar konstruksi sering mengalami konflik versi yang berisiko menyebabkan kesalahan fatal pada pengerjaan fisik di lapangan.",
-      "Proses persetujuan (approval) gambar kerja lintas stakeholder membutuhkan waktu lama dan tidak memiliki audit trail yang jelas.",
-      "Tantangan kompleksitas state management untuk menangani navigasi direktori berkas yang dalam (tree structure) dan aksi multi-file."
+      "Project teams needed to navigate nested file structures and keep track of document revisions.",
+      "Approval steps across stakeholders needed a clearer status and review history.",
+      "The file manager had to keep folder and file state in sync across multi-file actions."
     ],
     "solutions": [
-      "Mengembangkan modul File Manager lengkap (tree view explorer, move, copy, multi-delete, document preview, dan riwayat revisi berkas).",
-      "Membangun antarmuka visual workflow approval status untuk memantau tahapan pengajuan, review, revisi, hingga final approval dokumen.",
-      "Mengimplementasikan state management reaktif berbasis Pinia untuk menjaga sinkronisasi state folder dan file tanpa re-render berlebihan."
+      "Built file navigation and actions for moving, copying, and deleting files, alongside previews and revision history.",
+      "Built workflow views for document submission, review, revision, and approval states.",
+      "Used Pinia to manage folder and file state across the interface."
     ],
     "techStack": ["Nuxt.js", "Vue.js", "Tailwind CSS", "Pinia", "REST API"],
-    "techStackReasons": "Nuxt.js dan Vue 3 Composition API menawarkan sistem reaktivitas yang efisien untuk menangani manipulasi tree file manager yang dalam dan rendering state dokumen via Pinia.",
+    "techStackReasons": "Nuxt.js and the Vue Composition API support the file manager interface. Pinia keeps folder and file state organized across its nested views.",
     "screenshots": [
       "/images/projects/cde-1.webp",
       "/images/projects/cde-2.webp",
@@ -134,23 +134,23 @@
   {
     "slug": "tridaya-infrastructure-monitoring",
     "name": "Tridaya Merauke",
-    "category": "Publik & Bisnis",
+    "category": "Public & Business",
     "featured": false,
-    "shortDescription": "Platform monitoring progres fisik dan realisasi pembangunan infrastruktur daerah Kabupaten Merauke.",
-    "fullDescription": "Re-engineering dan peremajaan antarmuka sistem monitoring pembangunan infrastruktur publik di Kabupaten Merauke. Menyajikan visualisasi data proyek jalan, jembatan, dan fasilitas umum untuk membantu dinas terkait memantau progres lapangan secara real-time.",
+    "shortDescription": "A monitoring interface for public infrastructure projects in Merauke Regency.",
+    "fullDescription": "A public infrastructure monitoring system for projects in Merauke Regency. I worked on refreshing the interface and project progress views.",
     "position": "Frontend Engineer",
     "problems": [
-      "Sistem monitoring sebelumnya memiliki UI/UX yang kaku, sulit dinavigasi, dan tidak sesuai dengan kebutuhan alur kerja dinas saat ini.",
-      "Kurangnya visualisasi data yang informatif untuk membandingkan persentase target rencana kerja terhadap realisasi progres di lapangan.",
-      "Kebutuhan penyesuaian fitur (rebranding & feature alignment) agar selaras dengan standar pelaporan daerah."
+      "The existing interface needed clearer navigation for current departmental workflows.",
+      "Project teams needed ways to compare planned progress with reported progress.",
+      "Project information needed filters for district and area."
     ],
     "solutions": [
-      "Melakukan refactoring frontend dan mendesain ulang antarmuka sistem menjadi lebih modern, bersih, dan responsif.",
-      "Membangun komponen visualisasi metrik performa proyek menggunakan grafik Kurva-S dan indikator capaian realisasi fisik.",
-      "Menyusun filter data berbasis distrik/wilayah untuk mempermudah audit persebaran proyek pembangunan."
+      "Refactored the frontend and updated its responsive layouts.",
+      "Added project progress visualizations, including S-curves and physical progress indicators.",
+      "Added district-based filters for project data."
     ],
     "techStack": ["Nuxt.js", "Vue.js", "Tailwind CSS", "Chart.js", "REST API"],
-    "techStackReasons": "Nuxt.js memudahkan modularitas komponen dashboard, dipadukan dengan Chart.js yang ringan untuk merender visualisasi data progres tanpa membebani performa browser.",
+    "techStackReasons": "Nuxt.js supports the modular dashboard interface. Chart.js is used for project progress visualizations.",
     "screenshots": [
       "/images/projects/tridaya-1.webp",
       "/images/projects/tridaya-2.webp"
@@ -162,23 +162,23 @@
   {
     "slug": "jalanin-portal",
     "name": "Jalanin & Internship Portal",
-    "category": "Publik & Bisnis",
+    "category": "Public & Business",
     "featured": false,
-    "shortDescription": "Redesain portal profil korporat dan platform informasi program magang berbasis web.",
-    "fullDescription": "Proyek peremajaan website profil korporat Jalanin dan portal pendaftaran magang. Mengubah tampilan website lama menjadi antarmuka modern yang merefleksikan identitas brand perusahaan serta mempermudah calon kandidat menemukan informasi lowongan magang.",
+    "shortDescription": "A redesign of the Jalanin company website and internship information portal.",
+    "fullDescription": "A refresh of the Jalanin company website and internship information portal. I worked on responsive pages that present company information and internship opportunities.",
     "position": "Frontend Developer",
     "problems": [
-      "Tampilan website lama sudah usang dan tidak selaras dengan identitas visual modern perusahaan.",
-      "Pengalaman navigasi di perangkat mobile kurang optimal, menyebabkan tingkat retensi pengunjung dan konversi pelamar magang rendah.",
-      "Informasi kualifikasi magang dan alur seleksi belum disajikan secara terstruktur."
+      "The website needed a current presentation aligned with the company’s visual identity.",
+      "Mobile navigation and page layout needed improvement.",
+      "Internship requirements and application steps needed a clearer structure."
     ],
     "solutions": [
-      "Mengimplementasikan desain UI baru yang bersih dan mobile-first sesuai dengan brand guideline perusahaan.",
-      "Membangun halaman katalog program magang dengan filter divisi, detail persyaratan, dan tombol call-to-action (CTA) pendaftaran yang jelas.",
-      "Mengoptimalkan struktur layout dan aset gambar untuk memastikan performa loading website yang cepat."
+      "Implemented redesigned responsive pages based on the company’s brand guidelines.",
+      "Built an internship catalogue with division filters, requirements, and application links.",
+      "Adjusted page structure and image assets for faster loading."
     ],
     "techStack": ["Nuxt.js", "Vue.js", "Tailwind CSS"],
-    "techStackReasons": "Nuxt.js memberikan performa load yang instan dan kemudahan konfigurasi metadata SEO, sementara Tailwind CSS memastikan konsistensi desain di seluruh breakpoint layar.",
+    "techStackReasons": "Nuxt.js supports the site’s page structure and metadata. Tailwind CSS was used to keep styles consistent across responsive layouts.",
     "screenshots": [
       "/images/projects/jalanin-1.webp",
       "/images/projects/jalanin-2.webp",
@@ -191,20 +191,20 @@
   {
     "slug": "sleman-mart",
     "name": "Sleman Mart: Customer Storefront",
-    "category": "Publik & Bisnis",
+    "category": "Public & Business",
     "featured": false,
-    "shortDescription": "Storefront e-commerce modern berbasis Next.js untuk katalog produk dan pemesanan UMKM Kabupaten Sleman.",
-    "fullDescription": "Sleman Mart adalah ekosistem marketplace UMKM lokal yang terbagi menjadi dua service: Backend & Admin/Merchant Panel (Laravel) dan Customer Web Portal (Next.js). Berperan sebagai Frontend Engineer pada sisi Customer Portal, membangun web storefront cepat yang memungkinkan publik menjelajahi produk UMKM lokal, mengelola keranjang, dan melakukan pemesanan langsung tanpa chat manual.",
-    "position": "Frontend Engineer (Customer Portal)",
+    "shortDescription": "A Next.js storefront for discovering and ordering products from local SMEs in Sleman.",
+    "fullDescription": "Sleman Mart is a local SME marketplace. I worked on its customer-facing storefront, which uses a Next.js frontend and a Laravel REST API.",
+    "position": "Frontend Engineer, Customer Portal",
     "problems": [
-      "Website lama hanya berupa katalog statis sehingga proses pemesanan mengharuskan pelanggan chat manual via WhatsApp.",
-      "Pengalaman belanja di mobile lambat dan navigasi katalog produk UMKM kurang responsif.",
-      "Ketiadaan fitur keranjang belanja (cart) dan checkout terpusat untuk pembelian multi-item."
+      "The previous site was a static catalogue and customers had to place orders through manual WhatsApp conversations.",
+      "Product discovery and navigation needed to work well on mobile.",
+      "Customers needed a cart and a checkout flow for multi-item orders."
     ],
     "solutions": [
-      "Membangun antarmuka customer storefront modern berbasis Next.js yang mengonsumsi headless REST API dari backend Laravel.",
-      "Mengimplementasikan fitur dynamic product listing, instant search, filter kategori UMKM, dan shopping cart.",
-      "Mendesain alur checkout yang intuitif untuk mempermudah pembeli menyelesaikan transaksi pesanan secara mandiri."
+      "Built the customer storefront in Next.js and connected it to a Laravel REST API.",
+      "Implemented product listings, search, SME category filters, and a shopping cart.",
+      "Built a checkout flow for submitting orders through the storefront."
     ],
     "techStack": [
       "Next.js",
@@ -212,7 +212,7 @@
       "Tailwind CSS",
       "REST API Consumption"
     ],
-    "techStackReasons": "Next.js App Router dipilih untuk memaksimalkan performa loading dan SEO halaman produk UMKM lokal, dipadukan dengan Tailwind CSS untuk styling komponen katalog yang responsif di mobile.",
+    "techStackReasons": "Next.js supports the storefront pages and product catalogue. Tailwind CSS was used to build responsive layouts for browsing and ordering.",
     "screenshots": [
       "/images/projects/slemanmart-4.webp",
       "/images/projects/slemanmart-3.webp",
@@ -226,20 +226,20 @@
   {
     "slug": "karthi-arta",
     "name": "Karthi Arta",
-    "category": "Produk Mandiri",
+    "category": "Independent Product",
     "featured": true,
-    "shortDescription": "Aplikasi personal money tracker berbasis PWA offline-first dengan integrasi AI receipt scanner.",
-    "fullDescription": "Aplikasi pencatatan keuangan pribadi open-source yang dirancang untuk mengatasi friksi pencatatan manual. Mengusung konsep offline-first sehingga dapat digunakan kapan saja tanpa sinyal internet, serta dilengkapi integrasi AI Vision untuk ekstraksi data struk belanja secara otomatis.",
-    "position": "Creator & Fullstack Developer",
+    "shortDescription": "A personal finance PWA built for offline transaction tracking and AI-assisted receipt scanning.",
+    "fullDescription": "Karthi Arta is an open-source personal finance PWA for recording transactions, including when offline, with an AI-assisted receipt scanning flow.",
+    "position": "Creator and Full-stack Developer",
     "problems": [
-      "Friksi mencatat pengeluaran satu per satu secara manual sering membuat pengguna malas dan kehilangan jejak aliran keuangan harian.",
-      "Aplikasi keuangan berbasis cloud sering gagal dibuka saat pengguna berada di area minim sinyal (misal: basement pasar/parkir).",
-      "Kebutuhan proses pencatatan yang instan tanpa harus menginstal aplikasi native yang berat."
+      "Manual expense entry can make it harder to keep a regular record of spending.",
+      "A cloud-only app may be unavailable when an internet connection drops.",
+      "Transaction entry needed a lightweight flow that did not require a native app installation."
     ],
     "solutions": [
-      "Membangun Progressive Web App (PWA) dengan Service Worker dan IndexedDB untuk kapabilitas offline-first transaction logging.",
-      "Mengintegrasikan AI Multimodal / Vision API untuk memindai foto struk belanja dan mengekstraksi nominal, tanggal, serta kategori pengeluaran secara otomatis.",
-      "Menyediakan sistem background sync saat perangkat kembali online dan dashboard ringkasan cashflow interaktif."
+      "Built a Progressive Web App with a service worker and IndexedDB for offline transaction entry.",
+      "Integrated Gemini Vision to extract transaction details from receipt images.",
+      "Added background synchronization and a dashboard for cash flow summaries."
     ],
     "techStack": [
       "Next.js",
@@ -249,7 +249,7 @@
       "Tailwind CSS",
       "Gemini AI API"
     ],
-    "techStackReasons": "PWA dan IndexedDB memberikan kecepatan akses layaknya aplikasi native tanpa friction unduhan app store dan reliabel 100% offline. Gemini AI API memangkas waktu pencatatan struk belanja dalam hitungan detik.",
+    "techStackReasons": "The PWA and IndexedDB support local transaction entry when offline. Gemini AI API is used to read transaction details from receipt images.",
     "screenshots": [
       "/images/projects/kanthi-1.webp",
       "/images/projects/kanthi-2.webp",
