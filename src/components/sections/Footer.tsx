@@ -15,16 +15,17 @@ export function Footer({ profile }: { profile: Profile }) {
             Rahmat<span>.</span>
           </Link>
           <p className="footer-statement">
-            Full-stack Developer building web applications, dashboards, and business systems.
+            Full-stack Web Developer dari Yogyakarta, Indonesia. Berfokus pada
+            aplikasi web, dashboard, dan sistem digital.
           </p>
         </div>
-        <nav className="footer-nav" aria-label="Footer navigation">
-          <Link href="/">Home</Link>
-          <Link href="/about">About</Link>
-          <Link href="/projects">Projects</Link>
-          <Link href="/contact">Contact</Link>
+        <nav className="footer-nav" aria-label="Navigasi footer">
+          <Link href="/">Beranda</Link>
+          <Link href="/about">Tentang Saya</Link>
+          <Link href="/projects">Proyek</Link>
+          <Link href="/contact">Kontak</Link>
         </nav>
-        <nav className="footer-socials" aria-label="Social links">
+        <nav className="footer-socials" aria-label="Tautan sosial">
           <a
             href={profile.socials.github}
             target="_blank"
@@ -43,7 +44,7 @@ export function Footer({ profile }: { profile: Profile }) {
           </a>
           <a
             href={`mailto:${profile.socials.email}`}
-            aria-label="Email Rahmat Suhadi"
+            aria-label="Kirim email kepada Rahmat Suhadi"
           >
             <EnvelopeSimple size={19} aria-hidden="true" />
           </a>

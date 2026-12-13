@@ -9,20 +9,20 @@ import {
 } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Rahmat Suhadi | Full-stack Developer" },
+  title: { absolute: "Tentang Saya — Rahmat Suhadi, Full-stack Web Developer" },
   description:
-    "Meet Rahmat Suhadi, a Full-stack Developer in Yogyakarta focused on web applications, dashboards, business systems, and digital products.",
+    "Kenali perjalanan, pengalaman, dan fokus pengembangan Rahmat Suhadi dalam membangun aplikasi web dan sistem digital.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Rahmat Suhadi, Full-stack Developer",
+    title: "Tentang Rahmat Suhadi, Full-stack Web Developer",
     description:
-      "A Full-stack Developer in Yogyakarta focused on web applications, dashboards, business systems, and digital products.",
+      "Perjalanan, pengalaman, dan fokus pengembangan aplikasi web Rahmat Suhadi.",
     type: "profile",
-    locale: "en_US",
+    locale: "id_ID",
     images: [
       {
         url: "/images/me-casual.webp",
-        alt: "Rahmat Suhadi in an olive overshirt",
+        alt: "Rahmat Suhadi mengenakan kemeja luar warna zaitun",
       },
     ],
   },
@@ -32,13 +32,13 @@ function formatDateRange(startDate: string, endDate: string) {
   const formatDate = (value: string) => {
     const [year, month] = value.split("-");
     if (!month) return year;
-    const label = new Intl.DateTimeFormat("en", {
+    const label = new Intl.DateTimeFormat("id-ID", {
       month: "short",
       timeZone: "UTC",
     }).format(new Date(Date.UTC(Number(year), Number(month) - 1, 1)));
     return `${label} ${year}`;
   };
-  return `${formatDate(startDate)} to ${formatDate(endDate)}`;
+  return `${formatDate(startDate)} – ${formatDate(endDate)}`;
 }
 
 export default function AboutPage() {
@@ -47,21 +47,21 @@ export default function AboutPage() {
   const education = getEducation();
   const skills = getSkills();
   const primarySkills = skills.filter(
-    (group) => group.category !== "Currently Exploring",
+    (group) => group.category !== "Sedang Dipelajari",
   );
 
   return (
     <main id="main-content" className="page-main">
       <div className="page-shell about-page">
         <header className="page-heading">
-          <p className="eyebrow">About Rahmat</p>
+          <p className="eyebrow">Tentang Saya</p>
           <h1 className="page-title">
-            Full-stack Developer focused on web applications.
+            Full-stack Web Developer dengan fokus pada aplikasi web.
           </h1>
           <p className="page-lead">
-            I’m Rahmat Suhadi, a Full-stack Developer based in Yogyakarta. My
-            main experience is building web applications across frontend and
-            backend responsibilities.
+            Saya Rahmat Suhadi, Full-stack Web Developer dari Yogyakarta.
+            Pengalaman saya mencakup pengembangan aplikasi web pada sisi
+            frontend dan integrasi backend.
           </p>
         </header>
 
@@ -69,7 +69,7 @@ export default function AboutPage() {
           <div className="about-story-photo">
             <Image
               src="/images/me-casual.webp"
-              alt="Rahmat Suhadi wearing an olive overshirt and white T-shirt"
+              alt="Rahmat Suhadi mengenakan kemeja luar warna zaitun dan kaus putih"
               fill
               sizes="(max-width: 700px) 85vw, 420px"
               className="object-contain object-bottom"
@@ -79,9 +79,9 @@ export default function AboutPage() {
             </span>
           </div>
           <div className="about-story-copy">
-            <p className="eyebrow">A practical approach</p>
+            <p className="eyebrow">Pendekatan kerja</p>
             <h2 id="about-story-title" className="editorial-heading">
-              Practical software for the work people do every day.
+              Perangkat lunak yang membantu pekerjaan sehari-hari.
             </h2>
             <div className="story-prose">
               {profile.about.split("\n\n").map((paragraph) => (
@@ -92,12 +92,12 @@ export default function AboutPage() {
               <a
                 className="button button-dark"
                 href={profile.resumeUrl}
-                download="Rahmat-Suhadi-Resume.pdf"
+                download="CV-Rahmat-Suhadi.pdf"
               >
-                Download Résumé
+                Unduh CV
               </a>
               <Link className="text-link" href="/contact">
-                Get in touch
+                Hubungi Saya
               </Link>
             </div>
           </div>
@@ -105,9 +105,9 @@ export default function AboutPage() {
 
         <section className="about-section" aria-labelledby="experience-title">
           <div className="about-section-heading">
-            <p className="eyebrow">Selected roles</p>
+            <p className="eyebrow">Pengalaman kerja</p>
             <h2 id="experience-title" className="editorial-heading">
-              Experience
+              Pengalaman
             </h2>
           </div>
           <div className="experience-list">
@@ -133,11 +133,14 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="about-details" aria-label="Skills and education">
-          <div className="about-section skills-section">
+        <section
+          className="about-details"
+          aria-label="Keahlian teknis dan pendidikan"
+        >
+          <div id="skills" className="about-section skills-section">
             <div className="about-section-heading">
-              <p className="eyebrow">Web application development</p>
-              <h2 className="editorial-heading">Skills &amp; capabilities</h2>
+              <p className="eyebrow">Pengembangan aplikasi web</p>
+              <h2 className="editorial-heading">Keahlian teknis</h2>
             </div>
             <div className="skill-groups">
               {primarySkills.map((group) => (
@@ -155,15 +158,15 @@ export default function AboutPage() {
               className="skill-exploration"
               aria-labelledby="exploring-title"
             >
-              <h3 id="exploring-title">Currently Exploring</h3>
-              <p>Mobile application development</p>
+              <h3 id="exploring-title">Sedang Dipelajari</h3>
+              <p>Pengembangan aplikasi mobile</p>
             </section>
           </div>
 
           <div className="about-section education-section">
             <div className="about-section-heading">
-              <p className="eyebrow">Learning</p>
-              <h2 className="editorial-heading">Education</h2>
+              <p className="eyebrow">Pendidikan</p>
+              <h2 className="editorial-heading">Pendidikan</h2>
             </div>
             <div className="education-list">
               {education.map((item) => (

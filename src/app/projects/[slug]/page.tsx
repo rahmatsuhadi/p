@@ -31,7 +31,8 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-  if (!project) return { title: "Project not found", robots: { index: false } };
+  if (!project)
+    return { title: "Proyek tidak ditemukan", robots: { index: false } };
 
   const siteUrl = getSiteUrl();
   const title = `${project.name} | Rahmat Suhadi`;
@@ -44,13 +45,13 @@ export async function generateMetadata({
       title,
       description: project.shortDescription,
       type: "article",
-      locale: "en_US",
+      locale: "id_ID",
       url: `${siteUrl}/projects/${project.slug}`,
       siteName: "Rahmat Suhadi",
       images: [
         {
           url: `${siteUrl}${project.thumbnail}`,
-          alt: `${project.name} interface`,
+          alt: `${project.name} tampilan aplikasi`,
         },
       ],
     },
@@ -75,7 +76,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     "@graph": [
       {
         "@type": "CreativeWork",
-        inLanguage: "en-US",
+        inLanguage: "id-ID",
         name: project.name,
         description: project.fullDescription,
         url: `${siteUrl}/projects/${project.slug}`,
@@ -86,11 +87,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 1, name: "Beranda", item: siteUrl },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Projects",
+            name: "Proyek",
             item: `${siteUrl}/projects`,
           },
           {
@@ -114,14 +115,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <ProjectDetailClient>
         <article className="case-study-shell">
           <Link href="/projects" className="case-back-link">
-            <ArrowLeft size={16} aria-hidden="true" /> All Projects
+            <ArrowLeft size={16} aria-hidden="true" /> Semua Proyek
           </Link>
           <header className="case-heading">
             <p className="eyebrow">{project.category}</p>
             <h1>{project.name}</h1>
-            <p className="case-role">My role: {project.position}</p>
+            <p className="case-role">Peran saya: {project.position}</p>
             <p className="case-summary">{project.shortDescription}</p>
-            <ul className="case-tech-list" aria-label="Technologies used">
+            <ul
+              className="case-tech-list"
+              aria-label="Teknologi yang digunakan"
+            >
               {project.techStack.map((technology) => (
                 <li key={technology}>{technology}</li>
               ))}
@@ -135,7 +139,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     rel="noopener noreferrer"
                     className="button button-dark"
                   >
-                    Visit Project{" "}
+                    Kunjungi Proyek{" "}
                     <ArrowSquareOut size={16} aria-hidden="true" />
                   </a>
                 )}
@@ -146,7 +150,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     rel="noopener noreferrer"
                     className="button button-quiet"
                   >
-                    View Source <GithubLogo size={17} aria-hidden="true" />
+                    Lihat Source Code{" "}
+                    <GithubLogo size={17} aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -156,7 +161,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="case-hero-image">
             <Image
               src={project.thumbnail}
-              alt={`${project.name} interface`}
+              alt={`${project.name} tampilan aplikasi`}
               fill
               loading="eager"
               sizes="(max-width: 800px) 100vw, 1200px"
@@ -166,13 +171,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           <div className="case-content-grid">
             <aside className="case-overview">
-              <p className="eyebrow">Project overview</p>
+              <p className="eyebrow">Ringkasan proyek</p>
               <p>{project.fullDescription}</p>
             </aside>
             <div className="case-sections">
               <section aria-labelledby="case-challenge-title">
-                <p className="eyebrow">Context</p>
-                <h2 id="case-challenge-title">The challenge</h2>
+                <p className="eyebrow">Tantangan</p>
+                <h2 id="case-challenge-title">Tantangan yang dihadapi</h2>
                 <ul>
                   {project.problems.map((problem) => (
                     <li key={problem}>{problem}</li>
@@ -180,8 +185,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </ul>
               </section>
               <section aria-labelledby="case-contribution-title">
-                <p className="eyebrow">My contribution</p>
-                <h2 id="case-contribution-title">What I built</h2>
+                <p className="eyebrow">Kontribusi saya</p>
+                <h2 id="case-contribution-title">Yang saya kerjakan</h2>
                 <ul>
                   {project.solutions.map((solution) => (
                     <li key={solution}>{solution}</li>
@@ -189,9 +194,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </ul>
               </section>
               <section aria-labelledby="case-technical-title">
-                <p className="eyebrow">Implementation</p>
-                <h2 id="case-technical-title">Technical decisions</h2>
+                <p className="eyebrow">Implementasi</p>
+                <h2 id="case-technical-title">Pertimbangan teknis</h2>
                 <p>{project.techStackReasons}</p>
+              </section>
+              <section aria-labelledby="case-outcome-title">
+                <p className="eyebrow">Hasil dan status</p>
+                <h2 id="case-outcome-title">Fitur yang dikerjakan</h2>
+                <p>
+                  Fitur yang tercantum pada halaman ini merupakan bagian
+                  pekerjaan yang tercatat
+                </p>
               </section>
             </div>
           </div>
@@ -202,8 +215,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               aria-labelledby="case-screenshots-title"
             >
               <div className="case-section-heading">
-                <p className="eyebrow">Product views</p>
-                <h2 id="case-screenshots-title">In the product</h2>
+                <p className="eyebrow">Tampilan produk</p>
+                <h2 id="case-screenshots-title">Tampilan aplikasi</h2>
               </div>
               <ScreenshotLightbox
                 screenshots={project.screenshots}
@@ -213,14 +226,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           )}
 
           {(prev || next) && (
-            <nav className="case-project-nav" aria-label="Related projects">
+            <nav className="case-project-nav" aria-label="Proyek terkait">
               {prev ? (
                 <Link
                   href={`/projects/${prev.slug}`}
                   className="case-project-link"
                 >
                   <span>
-                    <ArrowLeft size={15} aria-hidden="true" /> Previous project
+                    <ArrowLeft size={15} aria-hidden="true" /> Proyek sebelumnya
                   </span>
                   <strong>{prev.name}</strong>
                 </Link>
@@ -233,7 +246,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   className="case-project-link case-project-next"
                 >
                   <span>
-                    Next project <ArrowRight size={15} aria-hidden="true" />
+                    Proyek berikutnya{" "}
+                    <ArrowRight size={15} aria-hidden="true" />
                   </span>
                   <strong>{next.name}</strong>
                 </Link>

@@ -8,20 +8,20 @@ import type { Metadata } from "next";
 import { getProfile } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "Contact Rahmat Suhadi | Full-stack Developer" },
+  title: { absolute: "Hubungi Rahmat Suhadi — Full-stack Web Developer" },
   description:
-    "Contact Rahmat Suhadi in Yogyakarta about software development opportunities, collaborations, and product ideas.",
+    "Terbuka untuk kesempatan kerja, kolaborasi pengembangan software, dan proyek freelance di bidang web development.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact Rahmat Suhadi",
+    title: "Hubungi Rahmat Suhadi",
     description:
-      "For development opportunities, collaborations, or a product idea, email Rahmat Suhadi.",
+      "Hubungi Rahmat Suhadi untuk kesempatan kerja, kolaborasi, atau proyek pengembangan aplikasi web.",
     type: "website",
-    locale: "en_US",
+    locale: "id_ID",
     images: [
       {
         url: "/images/workspace-still-life.webp",
-        alt: "Developer workspace with an open notebook and laptop",
+        alt: "Meja kerja dengan laptop dan buku catatan",
       },
     ],
   },
@@ -32,13 +32,13 @@ export default function ContactPage() {
   const links = [
     {
       label: "GitHub",
-      description: "Code and project repositories",
+      description: "Kode dan repositori proyek",
       href: profile.socials.github,
       Icon: GithubLogo,
     },
     {
       label: "LinkedIn",
-      description: "Professional profile",
+      description: "Profil profesional",
       href: profile.socials.linkedin,
       Icon: LinkedinLogo,
     },
@@ -48,22 +48,46 @@ export default function ContactPage() {
     <main id="main-content" className="page-main contact-page-main">
       <div className="page-shell contact-page">
         <div className="contact-page-copy">
-          <p className="eyebrow">Get in touch</p>
-          <h1 className="page-title">Let’s talk about what you’re building.</h1>
+          <p className="eyebrow">Kontak</p>
+          <h1 className="page-title">
+            Mari bicarakan sesuatu yang bisa kita bangun bersama.
+          </h1>
           <p className="page-lead">
-            For development opportunities, collaborations, or a product idea,
-            email is the best way to reach me.
+            Saya terbuka untuk kesempatan kerja di bidang software maupun
+            kolaborasi proyek freelance. Silakan hubungi saya melalui email.
           </p>
-          <a
-            className="button button-dark"
-            href={`mailto:${profile.socials.email}`}
-          >
-            <EnvelopeSimple size={18} aria-hidden="true" />
-            Email Rahmat
-          </a>
+          <div className="contact-paths">
+            <section>
+              <h2>Kesempatan Kerja</h2>
+              <p>
+                Terbuka untuk bergabung dengan perusahaan atau tim pengembangan
+                software sebagai Web Developer maupun Full-stack Developer.
+              </p>
+              <a
+                className="button button-dark"
+                href={`mailto:${profile.socials.email}?subject=Kesempatan%20Kerja`}
+              >
+                <EnvelopeSimple size={18} aria-hidden="true" /> Hubungi Saya
+              </a>
+            </section>
+            <section>
+              <h2>Kolaborasi Proyek</h2>
+              <p>
+                Saya tertarik membantu mengembangkan website, aplikasi web,
+                dashboard, atau sistem digital sesuai kebutuhan bisnis.
+              </p>
+              <a
+                className="button button-quiet"
+                href={`mailto:${profile.socials.email}?subject=Kolaborasi%20Proyek`}
+              >
+                <EnvelopeSimple size={18} aria-hidden="true" /> Diskusikan
+                Proyek
+              </a>
+            </section>
+          </div>
           <p className="contact-page-email">{profile.socials.email}</p>
         </div>
-        <nav className="contact-links" aria-label="Other contact profiles">
+        <nav className="contact-links" aria-label="Profil dan kontak lainnya">
           {links.map(({ label, description, href, Icon }) => (
             <a
               key={label}
@@ -82,7 +106,7 @@ export default function ContactPage() {
             </a>
           ))}
         </nav>
-        <p className="contact-location">Based in Yogyakarta, Indonesia</p>
+        <p className="contact-location">Berbasis di Yogyakarta, Indonesia</p>
       </div>
     </main>
   );

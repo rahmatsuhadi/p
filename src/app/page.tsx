@@ -1,16 +1,22 @@
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HomeShowcase } from "@/components/sections/HomeShowcase";
-import { getProfile, getProjects, getSiteUrl, getSkills } from "@/lib/data";
+import { TechMarquee } from "@/components/sections/TechMarquee";
+import {
+  getExperiences,
+  getProfile,
+  getProjects,
+  getSiteUrl,
+  getSkills,
+} from "@/lib/data";
 
 export default function Home() {
   const profile = getProfile();
   const projects = getProjects();
   const siteUrl = getSiteUrl();
-  const skills = getSkills()
-    .filter((group) => group.category !== "Currently Exploring")
-    .flatMap((group) =>
-      group.items.map((skill) => skill.name),
-    );
+  const skillGroups = getSkills();
+  const skills = skillGroups
+    .filter((group) => group.category !== "Sedang Dipelajari")
+    .flatMap((group) => group.items.map((skill) => skill.name));
 
   const knowsAbout = Array.from(new Set(skills));
 
@@ -20,7 +26,7 @@ export default function Home() {
       {
         "@type": "ProfilePage",
         url: siteUrl,
-        inLanguage: "en-US",
+        inLanguage: "id-ID",
         mainEntity: {
           "@id": `${siteUrl}/#person`,
         },
@@ -49,9 +55,9 @@ export default function Home() {
       },
       {
         "@type": "WebSite",
-        name: `${profile.name} Portfolio`,
+        name: `Portofolio ${profile.name}`,
         url: siteUrl,
-        inLanguage: "en-US",
+        inLanguage: "id-ID",
         publisher: {
           "@id": `${siteUrl}/#person`,
         },
@@ -68,7 +74,12 @@ export default function Home() {
       />
       <main id="main-content" className="flex-1 overflow-x-clip">
         <HeroSection profile={profile} />
-        <HomeShowcase projects={projects} />
+        <TechMarquee
+          skills={skillGroups.filter(
+            (group) => group.category !== "Sedang Dipelajari",
+          )}
+        />
+        <HomeShowcase projects={projects} experiences={getExperiences()} />
       </main>
     </>
   );

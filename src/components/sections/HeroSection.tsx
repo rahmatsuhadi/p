@@ -14,26 +14,30 @@ export function HeroSection({ profile }: { profile: Profile }) {
     <section className="hero section-shell" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow hero-eyebrow">
-          Software Developer <span aria-hidden="true">·</span> Yogyakarta,
+          Full-stack Web Developer <span aria-hidden="true">·</span> Yogyakarta,
           Indonesia
         </p>
         <h1 id="hero-title" className="hero-title">
-          Building web applications from interface to backend.
+          Membangun aplikasi web dari antarmuka hingga sistem di baliknya.
         </h1>
         <p className="hero-description">
-          I’m a Full-stack Developer focused on practical web applications,
-          connecting thoughtful interfaces with reliable backend systems to
-          solve real-world problems.
+          Saya Full-stack Web Developer yang berfokus pada aplikasi web,
+          dashboard, dan sistem digital. Saya mengerjakan antarmuka hingga
+          integrasi backend, API, dan database.
         </p>
         <div className="hero-actions">
           <Link className="button button-dark" href="#projects">
-            Explore My Work <ArrowRight size={17} aria-hidden="true" />
+            Lihat Proyek <ArrowRight size={17} aria-hidden="true" />
           </Link>
-          <Link className="button button-quiet" href="/about">
-            Get to Know Me
-          </Link>
+          <a
+            className="button button-quiet"
+            href={profile.resumeUrl}
+            download="CV-Rahmat-Suhadi.pdf"
+          >
+            Unduh CV
+          </a>
           <Link className="text-link" href="/contact">
-            Let’s Talk <ArrowRight size={16} aria-hidden="true" />
+            Hubungi Saya <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
         <nav className="hero-socials" aria-label="Social and contact links">
@@ -55,7 +59,7 @@ export function HeroSection({ profile }: { profile: Profile }) {
           </a>
           <a
             href={`mailto:${profile.socials.email}`}
-            aria-label="Email Rahmat Suhadi"
+            aria-label="Kirim email kepada Rahmat Suhadi"
           >
             <EnvelopeSimple size={20} aria-hidden="true" />
           </a>
@@ -67,7 +71,7 @@ export function HeroSection({ profile }: { profile: Profile }) {
         <div className="hero-portrait-frame">
           <Image
             src={profile.avatarUrl}
-            alt="Rahmat Suhadi wearing an olive overshirt, arms crossed"
+            alt="Rahmat Suhadi mengenakan kemeja luar warna zaitun"
             width={1728}
             height={2304}
             loading="eager"

@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/projects", label: "Projects" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Beranda" },
+  { href: "/about", label: "Tentang Saya" },
+  { href: "/projects", label: "Proyek" },
+  { href: "/contact", label: "Kontak" },
 ];
 
 export function Navbar() {
@@ -48,11 +48,11 @@ export function Navbar() {
 
   return (
     <header ref={shellRef} className="site-nav-shell">
-      <nav className="site-nav" aria-label="Main navigation">
+      <nav className="site-nav" aria-label="Navigasi utama">
         <Link
           href="/"
           className="site-wordmark"
-          aria-label="Rahmat Suhadi, home"
+          aria-label="Rahmat Suhadi, beranda"
         >
           Rahmat<span>.</span>
         </Link>
@@ -68,7 +68,7 @@ export function Navbar() {
           ))}
         </div>
         <Link href="/contact" className="site-nav-cta">
-          Let’s Talk
+          Hubungi Saya
         </Link>
         <button
           ref={menuButtonRef}
@@ -76,9 +76,7 @@ export function Navbar() {
           className="site-menu-toggle"
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
-          aria-label={
-            mobileOpen ? "Close navigation menu" : "Open navigation menu"
-          }
+          aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
           onClick={() => setMobileOpen((open) => !open)}
         >
           {mobileOpen ? (
@@ -92,7 +90,7 @@ export function Navbar() {
       <nav
         id="mobile-navigation"
         className="site-mobile-menu"
-        aria-label="Mobile navigation"
+        aria-label="Navigasi mobile"
         hidden={!mobileOpen}
       >
         {navLinks.map((link) => (
@@ -106,7 +104,7 @@ export function Navbar() {
           </Link>
         ))}
         <Link href="/contact" onClick={() => setMobileOpen(false)}>
-          Let’s Talk
+          Hubungi Saya
         </Link>
       </nav>
     </header>
