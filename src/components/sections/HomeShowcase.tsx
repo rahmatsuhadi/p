@@ -1,210 +1,102 @@
 import {
-  ArrowDownRight,
   ArrowRight,
   BracketsCurly,
   ChartLineUp,
   Code,
   Database,
+  Globe,
 } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
-import type { Project } from "@/types";
+import type { Experience, Project } from "@/types";
 
 const selectedProjectSlugs = [
   "khayangan-cloud-orchestrator",
   "parisada-meet",
-  "karthi-arta",
+  "sleman-mart",
+  "taman-budaya-yogyakarta",
 ];
-
-const projectSummaries: Record<string, string> = {
+const summaries: Record<string, string> = {
   "khayangan-cloud-orchestrator":
-    "A customer portal for configuring cloud servers, placing orders, and monitoring virtual machines.",
+    "Portal untuk mengonfigurasi server cloud, melakukan pemesanan, dan memantau virtual machine.",
   "parisada-meet":
-    "An internal video meeting platform built with LiveKit SFU and server-side recording.",
-  "karthi-arta":
-    "A personal finance PWA built for offline transaction tracking and AI-assisted receipt scanning.",
+    "Aplikasi konferensi video internal dengan komunikasi real-time dan perekaman di sisi server.",
+  "sleman-mart":
+    "Etalase digital produk UMKM Sleman dengan katalog, keranjang, dan alur pemesanan online.",
+  "taman-budaya-yogyakarta":
+    "Sistem reservasi fasilitas dan pengelolaan jadwal untuk Taman Budaya Yogyakarta.",
 };
-
-const projectCategories: Record<string, string> = {
-  "khayangan-cloud-orchestrator": "Cloud Platform",
-  "parisada-meet": "Real-time Application",
+const roles: Record<string, string> = {
+  "khayangan-cloud-orchestrator": "Frontend Engineer · Portal pengguna",
+  "parisada-meet": "Full-stack Engineer",
+  "sleman-mart": "Frontend Engineer · Storefront",
+  "taman-budaya-yogyakarta": "Full-stack Web Developer",
 };
-
 const projectTitles: Record<string, string> = {
-  "parisada-meet": "Parisada Meet",
+  "sleman-mart": "Sleman Mart",
+  "taman-budaya-yogyakarta": "Taman Budaya Yogyakarta",
 };
-
 const capabilities = [
   {
-    title: "Frontend Engineering",
+    title: "Aplikasi Web",
     description:
-      "Responsive interfaces built with React, Next.js, or Nuxt, with careful attention to states and maintainable components.",
+      "Mengembangkan alur aplikasi sesuai kebutuhan produk atau bisnis, dari struktur halaman hingga integrasi layanan backend.",
     icon: Code,
     color: "capability-peach",
   },
   {
-    title: "Full-stack Applications",
+    title: "Dashboard & Sistem Bisnis",
     description:
-      "Working across the interface, application logic, and APIs to connect a complete product flow.",
-    icon: BracketsCurly,
+      "Membuat alat untuk mengelola data, aktivitas, dokumen, dan proses operasional.",
+    icon: ChartLineUp,
     color: "capability-sage",
   },
   {
-    title: "Dashboards & Digital Systems",
+    title: "Pengembangan Frontend",
     description:
-      "Tools for managing projects, files, services, and operational data, shaped around the work people need to do.",
-    icon: ChartLineUp,
+      "Membangun antarmuka responsif dan interaksi yang mudah dipahami menggunakan React, Next.js, dan teknologi web lainnya.",
+    icon: BracketsCurly,
     color: "capability-blue",
   },
   {
-    title: "Performance & API Integration",
+    title: "Backend & Integrasi API",
     description:
-      "Connecting REST APIs and third-party services, then making loading, feedback, and error states clear.",
+      "Menghubungkan REST API, autentikasi, dan database agar bagian aplikasi bekerja bersama.",
     icon: Database,
     color: "capability-paper",
   },
-];
-
-const principles = [
   {
-    title: "Understand the problem",
+    title: "Website Bisnis",
     description:
-      "Learn who uses the product, what slows them down, and which constraints the system has to respect.",
-  },
-  {
-    title: "Build with intention",
-    description:
-      "Choose a straightforward structure, connect the right data, and make important states visible.",
-  },
-  {
-    title: "Refine the details",
-    description:
-      "Test the flow across screen sizes, handle edge cases, and improve what makes the product easier to use and maintain.",
+      "Membuat website informatif dan responsif yang membantu calon pelanggan memahami layanan atau produk bisnis.",
+    icon: Globe,
+    color: "capability-peach",
   },
 ];
-
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const isPhone = project.slug === "karthi-arta";
-
-  return (
-    <article
-      className={`project-card project-card-${index + 1} group ${isPhone ? "project-card-phone" : ""}`}
-    >
-      <Link
-        href={`/projects/${project.slug}`}
-        className="project-card-link"
-        aria-label={`View case study: ${project.name}`}
-      >
-        <div className="project-card-image">
-          <Image
-            src={project.thumbnail}
-            alt={`${project.name} application screenshot`}
-            fill
-            sizes="(max-width: 700px) 100vw, (max-width: 1024px) 50vw, 58vw"
-            className={isPhone ? "object-contain p-3" : "object-contain"}
-          />
-          <span className="project-card-arrow" aria-hidden="true">
-            <ArrowDownRight size={19} weight="regular" />
-          </span>
-        </div>
-        <div className="project-card-copy">
-          <div className="project-card-heading">
-            <p className="project-category">
-              {projectCategories[project.slug] ?? project.category}
-            </p>
-            <h3>{projectTitles[project.slug] ?? project.name}</h3>
-          </div>
-          <p className="project-card-description">
-            {projectSummaries[project.slug] ?? project.shortDescription}
-          </p>
-          <ul className="project-tech-list" aria-label="Technologies">
-            {project.techStack.slice(0, 3).map((technology) => (
-              <li key={technology}>{technology}</li>
-            ))}
-          </ul>
-        </div>
-      </Link>
-    </article>
-  );
+function dateRange(start: string, end: string) {
+  const format = (value: string) => {
+    const [year, month] = value.split("-");
+    const monthName = new Intl.DateTimeFormat("id-ID", {
+      month: "short",
+      timeZone: "UTC",
+    }).format(new Date(Date.UTC(Number(year), Number(month) - 1, 1)));
+    return `${monthName} ${year}`;
+  };
+  return `${format(start)} – ${format(end)}`;
 }
 
-export function HomeShowcase({ projects }: { projects: Project[] }) {
-  const selectedProjects = selectedProjectSlugs
+export function HomeShowcase({
+  projects,
+  experiences,
+}: {
+  projects: Project[];
+  experiences: Experience[];
+}) {
+  const selected = selectedProjectSlugs
     .map((slug) => projects.find((project) => project.slug === slug))
     .filter((project): project is Project => Boolean(project));
-
   return (
     <>
-      <section
-        className="about-preview section-shell"
-        aria-labelledby="about-preview-title"
-      >
-        <div className="about-preview-copy" data-reveal>
-          <p className="eyebrow">A little about me</p>
-          <h2 id="about-preview-title" className="editorial-heading">
-            Connecting thoughtful interfaces with systems that work.
-          </h2>
-          <p className="body-copy">
-            I’m Rahmat, a Full-stack Developer in Yogyakarta. My work centers
-            on web applications, from frontend engineering through backend
-            services and API integration.
-          </p>
-          <div className="about-preview-actions">
-            <Link className="text-link" href="/about">
-              More About Me <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <a
-              className="text-link"
-              href="/resume.pdf"
-              download="Rahmat-Suhadi-Resume.pdf"
-            >
-              Download Résumé <ArrowRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-        <div className="archive-note" data-reveal>
-          <span className="archive-note-number">
-            {String(projects.length).padStart(2, "0")}
-          </span>
-          <span>
-            projects
-            <br />
-            in the archive
-          </span>
-        </div>
-      </section>
-
-      <section
-        className="capabilities section-shell"
-        aria-labelledby="capabilities-title"
-      >
-        <div className="section-intro">
-          <p className="eyebrow">What I build</p>
-          <h2 id="capabilities-title" className="editorial-heading">
-            From the first interaction to the data behind it.
-          </h2>
-          <p className="body-copy">
-            I work on the parts that make a web product useful day to day.
-          </p>
-        </div>
-        <div className="capability-list" data-reveal>
-          {capabilities.map(
-            ({ title, description, icon: Icon, color }, index) => (
-              <article className={`capability ${color}`} key={title}>
-                <div className="capability-topline">
-                  <span className="capability-icon" aria-hidden="true">
-                    <Icon size={21} weight="regular" />
-                  </span>
-                  <span className="capability-index">0{index + 1}</span>
-                </div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ),
-          )}
-        </div>
-      </section>
-
       <section
         id="projects"
         className="selected-work section-shell"
@@ -212,74 +104,152 @@ export function HomeShowcase({ projects }: { projects: Project[] }) {
       >
         <div className="work-heading">
           <div>
-            <p className="eyebrow">Selected work</p>
+            <p className="eyebrow">Karya pilihan</p>
             <h2 id="selected-work-title" className="editorial-heading">
-              Systems built for real workflows.
+              Beberapa sistem dan aplikasi yang pernah saya bangun.
             </h2>
           </div>
           <Link className="text-link work-archive-link" href="/projects">
-            View All Projects <ArrowRight size={16} aria-hidden="true" />
+            Lihat Semua Proyek <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
         <div className="project-grid" data-reveal>
-          {selectedProjects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
-          ))}
-        </div>
-      </section>
-
-      <section
-        className="approach section-shell"
-        aria-labelledby="approach-title"
-      >
-        <div className="approach-heading">
-          <p className="eyebrow">My approach</p>
-          <h2 id="approach-title" className="editorial-heading">
-            Good software starts with understanding the work.
-          </h2>
-        </div>
-        <div className="principle-list" data-reveal>
-          {principles.map((principle, index) => (
-            <article className="principle" key={principle.title}>
-              <span className="principle-number">0{index + 1}</span>
-              <h3>{principle.title}</h3>
-              <p>{principle.description}</p>
+          {selected.map((project, index) => (
+            <article
+              className={`project-card project-card-${index + 1}`}
+              key={project.slug}
+            >
+              <Link
+                href={`/projects/${project.slug}`}
+                className="project-card-link"
+              >
+                <div className="project-card-image">
+                  <Image
+                    src={project.thumbnail}
+                    alt={`Tampilan aplikasi ${project.name}`}
+                    fill
+                    sizes="(max-width: 700px) 100vw, (max-width: 1023px) 50vw, 58vw"
+                    className="object-contain"
+                  />
+                </div>
+                <div className="project-card-copy">
+                  <div className="project-card-heading">
+                    <p className="project-category">{project.category}</p>
+                    <h3>{projectTitles[project.slug] ?? project.name}</h3>
+                  </div>
+                  <div className="project-card-details">
+                    <p className="project-card-description">
+                      {summaries[project.slug] ?? project.shortDescription}
+                    </p>
+                    <p className="project-role">
+                      Peran: {roles[project.slug] ?? project.position}
+                    </p>
+                    <ul
+                      className="project-tech-list"
+                      aria-label="Teknologi yang digunakan"
+                    >
+                      {project.techStack.slice(0, 3).map((technology) => (
+                        <li key={technology}>{technology}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Link>
             </article>
           ))}
         </div>
       </section>
-
+      <section
+        className="capabilities section-shell"
+        aria-labelledby="capabilities-title"
+      >
+        <div className="section-intro">
+          <p className="eyebrow">Yang saya bangun</p>
+          <h2 id="capabilities-title" className="editorial-heading">
+            Solusi web untuk kebutuhan sehari-hari.
+          </h2>
+          <p className="body-copy">
+            Saya membantu menerjemahkan kebutuhan pengguna dan bisnis menjadi
+            aplikasi yang bisa digunakan.
+          </p>
+        </div>
+        <div className="capability-list" data-reveal>
+          {capabilities.map(({ title, description, icon: Icon, color }, i) => (
+            <article className={`capability ${color}`} key={title}>
+              <div className="capability-topline">
+                <span className="capability-icon" aria-hidden="true">
+                  <Icon size={21} />
+                </span>
+                <span className="capability-index">0{i + 1}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section
+        className="about-section section-shell home-experience"
+        aria-labelledby="home-experience-title"
+      >
+        <div className="about-section-heading">
+          <p className="eyebrow">Pengalaman</p>
+          <h2 id="home-experience-title" className="editorial-heading">
+            Pengalaman mengembangkan sistem digital.
+          </h2>
+        </div>
+        <div className="experience-list">
+          {experiences.map((exp) => (
+            <article
+              className="experience-row"
+              key={`${exp.company}-${exp.position}`}
+            >
+              <div className="experience-title-block">
+                <h3>{exp.position}</h3>
+                <p>{exp.company}</p>
+              </div>
+              <p className="experience-dates">
+                {dateRange(exp.startDate, exp.endDate)}
+              </p>
+              <ul>
+                {exp.contributions.slice(0, 2).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <Link className="text-link" href="/about">
+          Lihat pengalaman lengkap <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </section>
       <section
         className="contact-callout section-shell"
         aria-labelledby="contact-title"
       >
-        <div className="contact-panel" data-reveal>
+        <div className="contact-panel">
           <div className="contact-copy">
-            <p className="eyebrow">Have something in mind?</p>
+            <p className="eyebrow">Mari berdiskusi</p>
             <h2 id="contact-title" className="editorial-heading">
-              Have an idea worth building?
+              Punya proyek atau kesempatan untuk berkolaborasi?
             </h2>
             <p className="body-copy">
-              Let's talk about development opportunities, collaborations, and
-              interesting web products.
+              Terbuka untuk kesempatan kerja, proyek freelance, dan kolaborasi
+              pengembangan aplikasi web.
             </p>
             <Link className="button button-dark" href="/contact">
-              Let’s Talk <ArrowRight size={17} aria-hidden="true" />
+              Hubungi Saya <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
           <div className="contact-workspace">
             <Image
               src="/images/workspace-still-life.webp"
-              alt="Warm workspace with an open notebook, keyboard, laptop, and potted fern in natural sunlight"
+              alt="Meja kerja dengan laptop, buku catatan, dan tanaman"
               fill
               sizes="(max-width: 700px) 100vw, 38vw"
               className="object-contain"
             />
           </div>
-          <p className="contact-annotation" aria-hidden="true">
-            Start with a<br />
-            conversation.
-          </p>
         </div>
       </section>
     </>

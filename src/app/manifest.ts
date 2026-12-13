@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Rahmat Suhadi | Full-stack Developer",
-    short_name: "Rahmat",
+    name: "Rahmat Suhadi | Full-stack Web Developer",
+    short_name: "Rahmat Suhadi",
     description:
-      "Full-stack Developer in Yogyakarta building web applications, dashboards, and digital products.",
+      "Full-stack Web Developer di Yogyakarta yang membangun aplikasi web, dashboard, dan sistem digital.",
     start_url: "/",
     display: "standalone",
     background_color: "#F7F4EE",

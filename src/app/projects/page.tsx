@@ -5,20 +5,20 @@ import Link from "next/link";
 import { getFeaturedProjects, getProjects } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "Projects | Rahmat Suhadi" },
+  title: { absolute: "Proyek Pengembangan Web — Portofolio Rahmat Suhadi" },
   description:
-    "Web applications, dashboards, and digital systems Rahmat Suhadi has helped build, with notes on his role and technical decisions.",
+    "Lihat berbagai proyek aplikasi web, dashboard, e-commerce, dan sistem digital yang pernah Rahmat Suhadi kerjakan.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Selected Projects | Rahmat Suhadi",
+    title: "Proyek Pengembangan Web — Portofolio Rahmat Suhadi",
     description:
-      "Web applications, dashboards, and digital systems with notes on the work behind them.",
+      "Aplikasi web, dashboard, e-commerce, dan sistem digital dengan penjelasan kontribusi di setiap proyek.",
     type: "website",
-    locale: "en_US",
+    locale: "id_ID",
     images: [
       {
         url: "/images/projects/khayangan-1.webp",
-        alt: "Khayangan cloud platform interface",
+        alt: "Tampilan platform cloud Khayangan",
       },
     ],
   },
@@ -36,15 +36,15 @@ export default function ProjectsPage() {
     <main id="main-content" className="page-main">
       <div className="page-shell projects-page">
         <header className="page-heading">
-          <p className="eyebrow">Selected work / archive</p>
-          <h1 className="page-title">Projects shaped around real work.</h1>
+          <p className="eyebrow">Karya pilihan / arsip</p>
+          <h1 className="page-title">Proyek yang pernah saya kerjakan.</h1>
           <p className="page-lead">
-            Web applications, dashboards, and digital systems I’ve helped build,
-            with a closer look at my role and the decisions behind each one.
+            Kumpulan aplikasi dan sistem yang saya kembangkan melalui pengalaman
+            profesional, kolaborasi tim, dan proyek mandiri.
           </p>
         </header>
 
-        <section className="archive-featured" aria-label="Featured projects">
+        <section className="archive-featured" aria-label="Proyek pilihan">
           {featured.map((project, index) => (
             <article
               className={`archive-feature archive-feature-${index + 1}`}
@@ -57,7 +57,7 @@ export default function ProjectsPage() {
                 <div className="archive-feature-image">
                   <Image
                     src={project.thumbnail}
-                    alt={`${project.name} interface screenshot`}
+                    alt={`${project.name} tampilan aplikasi`}
                     fill
                     sizes="(max-width: 700px) 100vw, (max-width: 1024px) 50vw, 60vw"
                     className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.02]"
@@ -71,6 +71,14 @@ export default function ProjectsPage() {
                   <h2>{project.name}</h2>
                   <p>{project.shortDescription}</p>
                   <span className="archive-role">{project.position}</span>
+                  <ul
+                    className="project-tech-list"
+                    aria-label={`Teknologi ${project.name}`}
+                  >
+                    {project.techStack.slice(0, 4).map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
                 </div>
               </Link>
             </article>
@@ -83,9 +91,9 @@ export default function ProjectsPage() {
             aria-labelledby="archive-list-title"
           >
             <div className="about-section-heading">
-              <p className="eyebrow">More projects</p>
+              <p className="eyebrow">Proyek lainnya</p>
               <h2 id="archive-list-title" className="editorial-heading">
-                Other work
+                Karya lainnya
               </h2>
             </div>
             <div className="archive-list">
@@ -97,7 +105,7 @@ export default function ProjectsPage() {
                   >
                     <Image
                       src={project.thumbnail}
-                      alt={`${project.name} interface screenshot`}
+                      alt={`${project.name} tampilan aplikasi`}
                       fill
                       sizes="(max-width: 700px) 35vw, 180px"
                       className="object-contain p-2"
@@ -111,7 +119,7 @@ export default function ProjectsPage() {
                       </Link>
                     </h3>
                     <p>{project.shortDescription}</p>
-                    <ul aria-label={`${project.name} technologies`}>
+                    <ul aria-label={`${project.name} teknologi`}>
                       {project.techStack.slice(0, 4).map((technology) => (
                         <li key={technology}>{technology}</li>
                       ))}
@@ -120,7 +128,7 @@ export default function ProjectsPage() {
                   <Link
                     href={`/projects/${project.slug}`}
                     className="archive-row-link"
-                    aria-label={`View case study: ${project.name}`}
+                    aria-label={`Lihat detail proyek: ${project.name}`}
                   >
                     <ArrowUpRight size={18} aria-hidden="true" />
                   </Link>

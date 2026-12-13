@@ -7,6 +7,7 @@ import {
   siExpress,
   siFigma,
   siGit,
+  siGithub,
   siHtml5,
   siJavascript,
   siLaravel,
@@ -24,6 +25,7 @@ import {
   siTailwindcss,
   siTypescript,
   siVercel,
+  siVuedotjs,
 } from "simple-icons";
 
 const ICON_MAP: Record<string, SimpleIcon> = {
@@ -34,6 +36,7 @@ const ICON_MAP: Record<string, SimpleIcon> = {
   html5: siHtml5,
   nextdotjs: siNextdotjs,
   react: siReact,
+  vuedotjs: siVuedotjs,
   nuxtdotjs: siNuxt,
   nodedotjs: siNodedotjs,
   laravel: siLaravel,
@@ -46,6 +49,7 @@ const ICON_MAP: Record<string, SimpleIcon> = {
   mysql: siMysql,
   supabase: siSupabase,
   git: siGit,
+  github: siGithub,
   docker: siDocker,
   postman: siPostman,
   vercel: siVercel,

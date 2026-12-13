@@ -1,18 +1,18 @@
 [
   {
     "institution": "Universitas AMIKOM Yogyakarta",
-    "degree": "Diploma in Informatics Engineering",
-    "field": "Computer Science",
+    "degree": "Diploma Teknik Informatika",
+    "field": "Teknik Informatika",
     "startDate": "2023",
     "endDate": "2026",
-    "description": "Focused on software engineering and web development. Took part in the campus open source community."
+    "description": "Berfokus pada rekayasa perangkat lunak dan pengembangan web. Berpartisipasi dalam komunitas open source kampus."
   },
   {
     "institution": "SMK N 1 Bantul",
-    "degree": "Software Engineering",
-    "field": "Vocational High School",
+    "degree": "Rekayasa Perangkat Lunak",
+    "field": "Sekolah Menengah Kejuruan",
     "startDate": "2018",
     "endDate": "2021",
-    "description": "Completed a final project building an information website and a school management system."
+    "description": "Menyelesaikan proyek akhir berupa website informasi dan sistem manajemen sekolah."
   }
 ]

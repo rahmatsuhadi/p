@@ -1,10 +1,10 @@
 {
   "name": "Rahmat Suhadi",
-  "title": "Full-stack Developer",
-  "tagline": "I build web applications from interface to backend, including dashboards, business systems, and digital products.",
+  "title": "Full-stack Web Developer",
+  "tagline": "Membangun aplikasi web dari antarmuka hingga integrasi backend, API, dan database.",
   "avatarUrl": "/images/me-casual.webp",
   "resumeUrl": "/resume.pdf",
-  "about": "I’m Rahmat Suhadi, a Full-stack Developer based in Yogyakarta. My main focus is web application development, working across frontend interfaces, backend services, API integration, and data structures to build complete products.\n\nI enjoy solving practical problems through software. My work has included dashboards, business systems, portals, booking workflows, and an offline-first personal finance product. I pay attention to the details that make these tools useful day to day: clear interactions, dependable data flows, and code that teammates can understand and extend.\n\nWeb development is my professional focus. I’m also currently exploring mobile application development as a learning area.",
+  "about": "Saya Rahmat Suhadi, Full-stack Web Developer dari Yogyakarta, Indonesia. Fokus utama saya adalah pengembangan aplikasi web, mencakup antarmuka frontend, layanan backend, integrasi API, dan pengelolaan data.\n\nSaya senang menyelesaikan kebutuhan praktis melalui software. Pengalaman saya mencakup dashboard, sistem bisnis, portal, alur reservasi, dan aplikasi pengelolaan keuangan yang dapat digunakan secara offline. Saya memperhatikan detail yang mendukung penggunaan sehari-hari: interaksi yang jelas, alur data yang andal, dan kode yang mudah dipahami serta dikembangkan bersama tim.\n\nWeb development adalah fokus profesional saya. Saat ini saya juga mengeksplorasi pengembangan aplikasi mobile sebagai area belajar.",
   "socials": {
     "github": "https://github.com/rahmatsuhadi",
     "linkedin": "https://linkedin.com/in/rahmat-suhadi",

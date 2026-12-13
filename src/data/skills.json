@@ -1,40 +1,119 @@
 [
   {
-    "category": "Frontend Engineering",
+    "category": "Pengembangan Frontend",
     "items": [
-      { "name": "React", "icon": "react" },
-      { "name": "Next.js", "icon": "nextdotjs" },
-      { "name": "Nuxt.js", "icon": "nuxtdotjs" },
-      { "name": "TypeScript", "icon": "typescript" },
-      { "name": "JavaScript", "icon": "javascript" },
-      { "name": "Tailwind CSS", "icon": "tailwindcss" },
-      { "name": "Vue.js", "icon": "vuedotjs" }
+      {
+        "name": "React",
+        "icon": "react"
+      },
+      {
+        "name": "Next.js",
+        "icon": "nextdotjs"
+      },
+      {
+        "name": "Nuxt.js",
+        "icon": "nuxtdotjs"
+      },
+      {
+        "name": "TypeScript",
+        "icon": "typescript"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "javascript"
+      },
+      {
+        "name": "Tailwind CSS",
+        "icon": "tailwindcss"
+      },
+      {
+        "name": "Vue.js",
+        "icon": "vuedotjs"
+      }
     ]
   },
   {
-    "category": "Backend Development",
+    "category": "Backend & Integrasi API",
     "items": [
-      { "name": "Node.js", "icon": "nodedotjs" },
-      { "name": "Laravel", "icon": "laravel" },
-      { "name": "PHP", "icon": "php" },
-      { "name": "REST API development & integration", "icon": null },
-      { "name": "Authentication & data management", "icon": null }
+      {
+        "name": "Node.js",
+        "icon": "nodedotjs"
+      },
+      {
+        "name": "Laravel",
+        "icon": "laravel"
+      },
+      {
+        "name": "PHP",
+        "icon": "php"
+      },
+      {
+        "name": "Pengembangan & integrasi REST API",
+        "icon": null
+      },
+      {
+        "name": "Autentikasi & pengelolaan data",
+        "icon": null
+      },
+      {
+        "name": "CodeIgniter",
+        "icon": "codeigniter"
+      },
+      {
+        "name": "Python",
+        "icon": "python"
+      }
     ]
   },
   {
-    "category": "Database & Infrastructure",
+    "category": "Database & Infrastruktur",
     "items": [
-      { "name": "MySQL", "icon": "mysql" },
-      { "name": "SQL", "icon": null },
-      { "name": "Database schema design & data modeling", "icon": null },
-      { "name": "Docker", "icon": "docker" },
-      { "name": "Vercel", "icon": "vercel" }
+      {
+        "name": "MySQL",
+        "icon": "mysql"
+      },
+      {
+        "name": "PostgreSQL",
+        "icon": "postgresql"
+      },
+      {
+        "name": "MongoDB",
+        "icon": "mongodb"
+      },
+      {
+        "name": "Perancangan skema & pemodelan database",
+        "icon": null
+      },
+      {
+        "name": "Docker",
+        "icon": "docker"
+      },
+      {
+        "name": "Vercel",
+        "icon": "vercel"
+      }
     ]
   },
   {
-    "category": "Currently Exploring",
+    "category": "Tools Pengembangan",
     "items": [
-      { "name": "Mobile application development", "icon": null }
+      {
+        "name": "GitHub",
+        "icon": "github"
+      },
+      {
+        "name": "Postman",
+        "icon": "postman"
+      }
+    ]
+  },
+  {
+    "category": "Sedang Dipelajari",
+    "items": [
+      {
+        "name": "Pengembangan aplikasi mobile",
+        "icon": null
+      }
     ]
   }
 ]

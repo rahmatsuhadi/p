@@ -38,25 +38,27 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Rahmat Suhadi | Full-stack Developer in Yogyakarta",
+    default:
+      "Rahmat Suhadi — Full-stack Web Developer di Yogyakarta, Indonesia",
     template: "%s | Rahmat Suhadi",
   },
   description:
-    "Rahmat Suhadi is a Full-stack Developer in Yogyakarta focused on web applications, dashboards, business systems, and digital products.",
+    "Portofolio Rahmat Suhadi, Full-stack Web Developer dari Yogyakarta yang berfokus pada pengembangan aplikasi web, dashboard, dan sistem digital.",
   authors: [{ name: "Rahmat Suhadi", url: siteUrl }],
   creator: "Rahmat Suhadi",
   publisher: "Rahmat Suhadi",
   keywords: [
     "Rahmat Suhadi",
-    "Software Developer",
-    "Frontend Developer",
-    "Full-stack Developer",
+    "Full-stack Web Developer Indonesia",
+    "Web Developer Yogyakarta",
+    "Pengembangan Aplikasi Web",
+    "Pembuatan Dashboard",
     "React",
     "Next.js",
     "Nuxt.js",
     "TypeScript",
     "Yogyakarta",
-    "Software Developer Portfolio",
+    "Portofolio Web Developer",
   ],
   robots: {
     index: true,
@@ -73,19 +75,19 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Rahmat Suhadi | Full-stack Developer in Yogyakarta",
+    title: "Rahmat Suhadi — Full-stack Web Developer di Yogyakarta",
     description:
-      "Web applications, dashboards, business systems, and digital products by Rahmat Suhadi in Yogyakarta, Indonesia.",
+      "Portofolio Rahmat Suhadi, Full-stack Web Developer dari Yogyakarta yang berfokus pada aplikasi web, dashboard, dan sistem digital.",
     type: "website",
-    locale: "en_US",
+    locale: "id_ID",
     url: siteUrl,
     siteName: "Rahmat Suhadi",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahmat Suhadi | Full-stack Developer in Yogyakarta",
+    title: "Rahmat Suhadi — Full-stack Web Developer di Yogyakarta",
     description:
-      "Full-stack Developer building web applications, dashboards, business systems, and digital products.",
+      "Aplikasi web, dashboard, dan sistem digital oleh Rahmat Suhadi, Full-stack Web Developer dari Yogyakarta.",
   },
 };
 
@@ -96,7 +98,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${dmSerif.variable} ${dmSans.variable} ${caveat.variable} antialiased`}
     >
       <body className="min-h-dvh flex flex-col bg-background text-foreground">
@@ -106,7 +108,7 @@ export default function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-accent-foreground"
         >
-          Skip to main content
+          Lewati ke konten utama
         </a>
         <Navbar />
         {children}

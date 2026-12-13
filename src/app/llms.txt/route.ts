@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 function yearRange(startDate: string, endDate: string) {
   const startYear = startDate.slice(0, 4);
   const endYear = endDate.slice(0, 4);
-  return startYear === endYear ? startYear : `${startYear} to ${endYear}`;
+  return startYear === endYear ? startYear : `${startYear} – ${endYear}`;
 }
 
 export function GET() {
@@ -23,41 +23,41 @@ export function GET() {
   const lines = [
     `# ${profile.name}`,
     "",
-    `> ${profile.title} based in Yogyakarta, Indonesia.`,
+    `> ${profile.title} dari Yogyakarta, Indonesia.`,
     "",
     profile.tagline,
     "",
-    "## Profile",
+    "## Profil",
     profile.about.replace(/\n\n/g, "\n"),
     "",
-    "## Pages",
-    `- Home: ${siteUrl}/`,
-    `- About: ${siteUrl}/about`,
-    `- Projects: ${siteUrl}/projects`,
-    `- Contact: ${siteUrl}/contact`,
+    "## Halaman",
+    `- Beranda: ${siteUrl}/`,
+    `- Tentang Saya: ${siteUrl}/about`,
+    `- Proyek: ${siteUrl}/projects`,
+    `- Kontak: ${siteUrl}/contact`,
     "",
-    "## Contact",
-    `- Résumé: ${siteUrl}${profile.resumeUrl}`,
+    "## Kontak",
+    `- CV: ${siteUrl}${profile.resumeUrl}`,
     `- Email: ${profile.socials.email}`,
     `- GitHub: ${profile.socials.github}`,
     `- LinkedIn: ${profile.socials.linkedin}`,
     "",
-    "## Skills and capabilities",
+    "## Keahlian teknis",
     ...skills.map(
       (category) =>
         `- ${category.category}: ${category.items.map((item) => item.name).join(", ")}`,
     ),
     "",
-    "## Experience",
+    "## Pengalaman",
     ...experiences.map(
       (experience) =>
-        `- ${experience.position} at ${experience.company} (${yearRange(experience.startDate, experience.endDate)})`,
+        `- ${experience.position} di ${experience.company} (${yearRange(experience.startDate, experience.endDate)})`,
     ),
     "",
-    "## Projects",
+    "## Proyek",
     ...projects.map(
       (project) =>
-        `- [${project.name}](${siteUrl}/projects/${project.slug}): ${project.shortDescription} Role: ${project.position}. Stack: ${project.techStack.join(", ")}.`,
+        `- [${project.name}](${siteUrl}/projects/${project.slug}): ${project.shortDescription} Peran: ${project.position}. Teknologi: ${project.techStack.join(", ")}.`,
     ),
     "",
   ];

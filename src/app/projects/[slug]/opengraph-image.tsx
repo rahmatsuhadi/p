@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { getProjectBySlug, getProjects, getSiteUrl } from "@/lib/data";
 
-export const alt = "Project case study by Rahmat Suhadi, software developer";
+export const alt =
+  "Studi kasus proyek oleh Rahmat Suhadi, Full-stack Web Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,9 +18,9 @@ export default async function ProjectOpenGraphImage({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   const host = new URL(getSiteUrl()).host;
-  const title = project?.name ?? "Project case study";
-  const category = project?.category ?? "Selected work";
-  const role = project?.position ?? "Software Developer";
+  const title = project?.name ?? "Studi kasus proyek";
+  const category = project?.category ?? "Karya pilihan";
+  const role = project?.position ?? "Full-stack Web Developer";
   const stack = project?.techStack.slice(0, 4) ?? [];
 
   return new ImageResponse(
@@ -94,7 +95,7 @@ export default async function ProjectOpenGraphImage({
           }}
         >
           {project?.shortDescription ??
-            "Web application case study by Rahmat Suhadi."}
+            "Catatan proyek pengembangan aplikasi web oleh Rahmat Suhadi."}
         </span>
         <div style={{ display: "flex", gap: "10px", marginTop: "5px" }}>
           {stack.map((technology) => (
@@ -124,7 +125,7 @@ export default async function ProjectOpenGraphImage({
           fontSize: "17px",
         }}
       >
-        <span>Project case study</span>
+        <span>Studi kasus proyek</span>
         <span>{host}</span>
       </div>
     </div>,

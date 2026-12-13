@@ -1,13 +1,13 @@
 [
   {
-    "company": "Media Visitama, Subang, West Java",
+    "company": "Media Visitama, Subang, Jawa Barat",
     "position": "Web Developer",
     "startDate": "2019-01",
     "endDate": "2019-04",
     "contributions": [
-      "Built a marketplace website for mobile credit and data packages, launched in under two months.",
-      "Integrated a MySQL database and user data forms for transaction records.",
-      "Designed a responsive interface for mobile and desktop screens."
+      "Membangun situs marketplace untuk pulsa dan paket data yang diluncurkan dalam waktu kurang dari dua bulan.",
+      "Mengintegrasikan database MySQL dan formulir data pengguna untuk pencatatan transaksi.",
+      "Merancang antarmuka responsif untuk layar ponsel dan desktop."
     ]
   },
   {
@@ -16,32 +16,32 @@
     "startDate": "2021-11",
     "endDate": "2025-05",
     "contributions": [
-      "Developed REST APIs and worked on database schemas and query performance for internal and client applications.",
-      "Used Next.js server rendering and backend caching in web application projects.",
-      "Built reusable React and Next.js interfaces from Figma designs and connected them to application logic.",
-      "Contributed across frontend and backend work for web applications, marketplaces, and admin panels."
+      "Mengembangkan REST API serta mengerjakan skema database dan performa query untuk aplikasi internal dan klien.",
+      "Menggunakan server rendering Next.js dan caching backend pada proyek aplikasi web.",
+      "Membangun antarmuka React dan Next.js yang dapat digunakan kembali dari desain Figma, lalu menghubungkannya dengan logika aplikasi.",
+      "Berkontribusi pada frontend dan backend aplikasi web, marketplace, serta panel admin."
     ]
   },
   {
-    "company": "Dinas Koperasi dan UKM Kabupaten Sleman, project-based",
+    "company": "Dinas Koperasi dan UKM Kabupaten Sleman, berbasis proyek",
     "position": "Frontend Developer",
     "startDate": "2025-08",
     "endDate": "2025-12",
     "contributions": [
-      "Migrated the SME catalogue from a static site to a Next.js storefront with a self-service checkout flow.",
-      "Integrated authentication, catalogue, cart, and user profile features with a Laravel REST API.",
-      "Worked on responsive performance, SEO, and deployment to a VPS."
+      "Memigrasikan katalog UMKM dari situs statis menjadi storefront Next.js dengan alur checkout mandiri.",
+      "Mengintegrasikan autentikasi, katalog, keranjang, dan profil pengguna dengan REST API Laravel.",
+      "Mengerjakan responsivitas, SEO, dan deployment ke VPS."
     ]
   },
   {
-    "company": "Daya Gagas Internasional, internship",
+    "company": "Daya Gagas Internasional, magang",
     "position": "Frontend Web Developer Intern",
     "startDate": "2025-08",
     "endDate": "2025-12",
     "contributions": [
-      "Built file management and approval workflow modules for a construction project system using Nuxt.js, Nuxt UI, and Tailwind CSS.",
-      "Implemented two company websites and landing pages from Figma designs, with responsive layouts.",
-      "Refactored existing code and adjusted frontend structure to support changing project requirements."
+      "Membangun modul pengelolaan file dan alur persetujuan untuk sistem proyek konstruksi menggunakan Nuxt.js, Nuxt UI, dan Tailwind CSS.",
+      "Mengimplementasikan dua website perusahaan dan landing page dari desain Figma dengan layout responsif.",
+      "Merapikan kode yang ada dan menyesuaikan struktur frontend dengan perubahan kebutuhan proyek."
     ]
   }
 ]

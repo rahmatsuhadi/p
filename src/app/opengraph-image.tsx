@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { getSiteUrl } from "@/lib/data";
 
-export const alt = "Rahmat Suhadi, Full-stack Developer in Yogyakarta, Indonesia";
+export const alt =
+  "Rahmat Suhadi, Full-stack Web Developer di Yogyakarta, Indonesia";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -60,7 +61,7 @@ export default function OpenGraphImage() {
             fontSize: "19px",
           }}
         >
-          Full-stack Developer
+          Full-stack Web Developer
         </span>
         <span
           style={{
@@ -69,9 +70,9 @@ export default function OpenGraphImage() {
             letterSpacing: "-0.03em",
           }}
         >
-          Thoughtful interfaces.
+          Antarmuka yang jelas.
           <br />
-          Reliable systems.
+          Sistem yang andal.
         </span>
         <span
           style={{
@@ -80,7 +81,7 @@ export default function OpenGraphImage() {
             fontSize: "23px",
           }}
         >
-          Web applications, dashboards, and digital systems.
+          Aplikasi web, dashboard, dan sistem digital.
         </span>
       </div>
       <div
