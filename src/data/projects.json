@@ -1,5 +1,36 @@
 [
   {
+    "slug": "pendar",
+    "name": "pendar.",
+    "category": "Aplikasi mandiri",
+    "featured": true,
+    "shortDescription": "Platform pembuat survei dan kuesioner online interaktif dengan Mode Slide ramah HP, logika percabangan, dan ekspor data siap olah.",
+    "fullDescription": "pendar. adalah produk SaaS pembuat survei dan kuesioner online interaktif untuk kebutuhan riset, skripsi, maupun bisnis. Aplikasi ini menggabungkan visual Studio Builder dengan pratinjau langsung, dukungan Mode Slide maupun Classic Scroll, serta analitik respons yang dapat diekspor ke Excel dan CSV.",
+    "position": "Creator & Full-stack Developer",
+    "problems": [
+      "Formulir survei konvensional sering tampil terlalu panjang dan kaku di layar HP sehingga responden berhenti sebelum selesai.",
+      "Banyak platform kuesioner mewajibkan responden login atau memaksa pembuat survei berlangganan auto-debit untuk fitur kustomisasi dan ekspor data.",
+      "Peneliti dan tim bisnis membutuhkan alur pertanyaan bercabang serta data hasil survei yang rapi dan siap diolah di alat statistik seperti SPSS atau SmartPLS."
+    ],
+    "solutions": [
+      "Membangun Studio Builder interaktif dengan live preview Desktop dan Mobile (390px), 11 tipe pertanyaan, 11 preset tema, hingga dukungan logika percabangan dan penguncian PIN privat.",
+      "Menyediakan dua mode pengisian responden—Mode Slide satu pertanyaan per layar dan Classic Scroll—tanpa mewajibkan responden membuat akun serta mendukung antarmuka multi-bahasa (ID/EN).",
+      "Mengembangkan dashboard analitik berisi metrik funnel (dilihat, mulai, tingkat penyelesaian, rata-rata waktu pengisian), grafik batang dan lingkaran, tab jawaban individu, serta ekspor Excel (.xlsx) dan CSV.",
+      "Menerapkan manajemen kuota bulanan dan sistem paket fleksibel (Free, Starter, Pro) berbasis durasi sekali bayar beserta riwayat tagihan."
+    ],
+    "techStack": ["Next.js", "Supabase", "Tailwind CSS"],
+    "techStackReasons": "Next.js digunakan untuk membangun landing page publik yang cepat terindeks SEO sekaligus aplikasi Studio Builder dan analitik yang interaktif. Supabase menangani autentikasi akun, database relasional survei dan respons, serta pengelolaan kuota; Tailwind CSS menjaga konsistensi tampilan lintas preset tema dan layar mobile.",
+    "screenshots": [
+      "/images/projects/pendar-1.webp",
+      "/images/projects/pendar-2.webp",
+      "/images/projects/pendar-3.webp",
+      "/images/projects/pendar-4.webp"
+    ],
+    "liveUrl": "https://pendar.mattz.my.id",
+    "repoUrl": null,
+    "thumbnail": "/images/projects/pendar-1.webp"
+  },
+  {
     "slug": "khayangan-cloud-orchestrator",
     "name": "Khayangan",
     "category": "Platform pengelolaan cloud",
@@ -227,7 +258,7 @@
     "slug": "karthi-arta",
     "name": "Karthi Arta",
     "category": "Aplikasi mandiri",
-    "featured": true,
+    "featured": false,
     "shortDescription": "PWA pencatatan keuangan pribadi dengan dukungan transaksi offline dan pemindaian kuitansi berbantuan AI.",
     "fullDescription": "Karthi Arta adalah PWA open-source untuk mencatat transaksi, termasuk saat offline, dengan alur pemindaian kuitansi berbantuan AI.",
     "position": "Creator and Full-stack Developer",

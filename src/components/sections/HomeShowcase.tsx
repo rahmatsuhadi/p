@@ -12,30 +12,29 @@ import { ExperienceList } from "@/components/sections/ExperienceList";
 import type { Experience, Project } from "@/types";
 
 const selectedProjectSlugs = [
+  "pendar",
   "khayangan-cloud-orchestrator",
   "parisada-meet",
   "sleman-mart",
-  "taman-budaya-yogyakarta",
 ];
 const summaries: Record<string, string> = {
+  pendar:
+    "Platform pembuat survei dan kuesioner interaktif dengan Mode Slide ramah HP, Studio Builder, dan ekspor analitik.",
   "khayangan-cloud-orchestrator":
     "Portal untuk mengonfigurasi server cloud, melakukan pemesanan, dan memantau virtual machine.",
   "parisada-meet":
     "Aplikasi konferensi video internal dengan komunikasi real-time dan perekaman di sisi server.",
   "sleman-mart":
     "Etalase digital produk UMKM Sleman dengan katalog, keranjang, dan alur pemesanan online.",
-  "taman-budaya-yogyakarta":
-    "Sistem reservasi fasilitas dan pengelolaan jadwal untuk Taman Budaya Yogyakarta.",
 };
 const roles: Record<string, string> = {
+  pendar: "Creator & Full-stack Developer",
   "khayangan-cloud-orchestrator": "Frontend Engineer · Portal pengguna",
   "parisada-meet": "Full-stack Engineer",
   "sleman-mart": "Frontend Engineer · Storefront",
-  "taman-budaya-yogyakarta": "Full-stack Web Developer",
 };
 const projectTitles: Record<string, string> = {
   "sleman-mart": "Sleman Mart",
-  "taman-budaya-yogyakarta": "Taman Budaya Yogyakarta",
 };
 const capabilities = [
   {
