@@ -8,6 +8,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
+import { ExperienceList } from "@/components/sections/ExperienceList";
 import type { Experience, Project } from "@/types";
 
 const selectedProjectSlugs = [
@@ -73,17 +74,6 @@ const capabilities = [
     color: "capability-peach",
   },
 ];
-function dateRange(start: string, end: string) {
-  const format = (value: string) => {
-    const [year, month] = value.split("-");
-    const monthName = new Intl.DateTimeFormat("id-ID", {
-      month: "short",
-      timeZone: "UTC",
-    }).format(new Date(Date.UTC(Number(year), Number(month) - 1, 1)));
-    return `${monthName} ${year}`;
-  };
-  return `${format(start)} – ${format(end)}`;
-}
 
 export function HomeShowcase({
   projects,
@@ -187,6 +177,9 @@ export function HomeShowcase({
             </article>
           ))}
         </div>
+        <Link className="text-link" href="/about">
+          Lihat pengalaman lengkap <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </section>
       <section
         className="about-section section-shell home-experience"
@@ -198,27 +191,7 @@ export function HomeShowcase({
             Pengalaman mengembangkan sistem digital.
           </h2>
         </div>
-        <div className="experience-list">
-          {experiences.map((exp) => (
-            <article
-              className="experience-row"
-              key={`${exp.company}-${exp.position}`}
-            >
-              <div className="experience-title-block">
-                <h3>{exp.position}</h3>
-                <p>{exp.company}</p>
-              </div>
-              <p className="experience-dates">
-                {dateRange(exp.startDate, exp.endDate)}
-              </p>
-              <ul>
-                {exp.contributions.slice(0, 2).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        <ExperienceList experiences={experiences} compact />
         <Link className="text-link" href="/about">
           Lihat pengalaman lengkap <ArrowRight size={16} aria-hidden="true" />
         </Link>

@@ -1,47 +1,96 @@
 [
   {
-    "company": "Media Visitama, Subang, Jawa Barat",
-    "position": "Web Developer",
-    "startDate": "2019-01",
-    "endDate": "2019-04",
+    "company": "Daya Gagas Internasional",
+    "location": "Jakarta Selatan",
+    "employmentType": "Magang",
+    "position": "Frontend Web Developer",
+    "startDate": "2025-08",
+    "endDate": "2025-12",
+    "summary": "Mengerjakan antarmuka frontend berbasis Nuxt.js dan Vue.js untuk sistem dokumen konstruksi, dashboard infrastruktur, serta website perusahaan.",
     "contributions": [
-      "Membangun situs marketplace untuk pulsa dan paket data yang diluncurkan dalam waktu kurang dari dua bulan.",
-      "Mengintegrasikan database MySQL dan formulir data pengguna untuk pencatatan transaksi.",
-      "Merancang antarmuka responsif untuk layar ponsel dan desktop."
+      "Membangun modul pengelolaan file bertingkat dan antarmuka alur persetujuan dokumen untuk sistem proyek konstruksi CDE menggunakan Nuxt.js, Vue.js, Nuxt UI, Pinia, dan Tailwind CSS.",
+      "Mengimplementasikan website perusahaan Jalanin beserta portal magang dan satu landing page bisnis dari desain Figma menjadi halaman responsif dengan filter divisi.",
+      "Memperbarui struktur frontend sistem pemantauan infrastruktur Tridaya Merauke, termasuk visualisasi progres kurva S dengan Chart.js dan filter data per distrik.",
+      "Menyesuaikan struktur komponen dan integrasi REST API mengikuti perubahan kebutuhan proyek bersama tim lintas divisi."
+    ],
+    "techStack": [
+      "Nuxt.js",
+      "Vue.js",
+      "Nuxt UI",
+      "Pinia",
+      "Tailwind CSS",
+      "Chart.js",
+      "REST API"
+    ],
+    "projectSlugs": [
+      "cde-construction-management",
+      "tridaya-infrastructure-monitoring",
+      "jalanin-portal"
     ]
   },
   {
-    "company": "Carakan Sadha Dirgantara, Sleman, Yogyakarta",
-    "position": "Full-stack Web Developer",
-    "startDate": "2021-11",
-    "endDate": "2025-05",
-    "contributions": [
-      "Mengembangkan REST API serta mengerjakan skema database dan performa query untuk aplikasi internal dan klien.",
-      "Menggunakan server rendering Next.js dan caching backend pada proyek aplikasi web.",
-      "Membangun antarmuka React dan Next.js yang dapat digunakan kembali dari desain Figma, lalu menghubungkannya dengan logika aplikasi.",
-      "Berkontribusi pada frontend dan backend aplikasi web, marketplace, serta panel admin."
-    ]
-  },
-  {
-    "company": "Dinas Koperasi dan UKM Kabupaten Sleman, berbasis proyek",
+    "company": "Dinas Koperasi dan UKM Kabupaten Sleman",
+    "location": "Sleman, Yogyakarta",
+    "employmentType": "Berbasis Proyek",
     "position": "Frontend Developer",
     "startDate": "2025-08",
     "endDate": "2025-12",
+    "summary": "Membangun storefront pelanggan Sleman Mart untuk mendigitalkan katalog produk UMKM lokal dan alur pemesanan online.",
     "contributions": [
-      "Memigrasikan katalog UMKM dari situs statis menjadi storefront Next.js dengan alur checkout mandiri.",
-      "Mengintegrasikan autentikasi, katalog, keranjang, dan profil pengguna dengan REST API Laravel.",
-      "Mengerjakan responsivitas, SEO, dan deployment ke VPS."
+      "Memigrasikan katalog UMKM Sleman Mart dari situs statis dan pemesanan manual via WhatsApp menjadi storefront Next.js dan TypeScript dengan keranjang multi-produk serta checkout mandiri.",
+      "Mengintegrasikan autentikasi pengguna, pencarian produk, filter kategori UMKM, keranjang belanja, dan profil pelanggan dengan REST API Laravel.",
+      "Mengoptimalkan tampilan responsif untuk perangkat mobile, metadata SEO katalog, dan melakukan deployment aplikasi ke VPS."
+    ],
+    "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "REST API"],
+    "projectSlugs": ["sleman-mart"]
+  },
+  {
+    "company": "Carakan Sadha Dirgantara",
+    "location": "Sleman, Yogyakarta",
+    "employmentType": "Full-time",
+    "position": "Full-stack Web Developer",
+    "startDate": "2021-09",
+    "endDate": "2025-05",
+    "summary": "Mengembangkan aplikasi web internal dan klien bersama tim di sisi frontend maupun backend, mulai dari antarmuka dashboard hingga layanan aplikasi dan database.",
+    "contributions": [
+      "Mengerjakan sisi frontend dashboard pelanggan Khayangan bersama tim dengan mengonsumsi REST API yang sudah tersedia untuk visualisasi data dan alur pemesanan layanan.",
+      "Mengembangkan platform rapat video Parisada Meet (LiveKit SFU), mencakup antarmuka ruang rapat, layanan penjadwalan dan akses ruang, serta perekaman ke penyimpanan S3 privat.",
+      "Membangun REST API, optimasi skema database dan caching backend, serta antarmuka React dan Next.js (SSR, Tailwind CSS, Zustand) untuk berbagai aplikasi internal dan klien .",
+      "Mengembangkan sistem reservasi dan pengelolaan fasilitas Taman Budaya Yogyakarta berbasis Yii2, PHP, dan MySQL dengan kalender ketersediaan serta alur persetujuan."
+    ],
+    "techStack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Tailwind CSS",
+      "Zustand",
+      "LiveKit SFU",
+      "PHP",
+      "Yii2",
+      "MySQL",
+      "REST API"
+    ],
+    "projectSlugs": [
+      "khayangan-cloud-orchestrator",
+      "parisada-meet",
+      "taman-budaya-yogyakarta"
     ]
   },
   {
-    "company": "Daya Gagas Internasional, magang",
-    "position": "Frontend Web Developer Intern",
-    "startDate": "2025-08",
-    "endDate": "2025-12",
+    "company": "Media Visitama",
+    "location": "Subang, Jawa Barat",
+    "employmentType": "Magang SMK",
+    "position": "Web Developer",
+    "startDate": "2019-01",
+    "endDate": "2019-04",
+    "summary": "Program magang sekolah tingkat SMK untuk belajar pengembangan web dasar sambil membantu tim membangun situs marketplace pulsa dan paket data.",
     "contributions": [
-      "Membangun modul pengelolaan file dan alur persetujuan untuk sistem proyek konstruksi menggunakan Nuxt.js, Nuxt UI, dan Tailwind CSS.",
-      "Mengimplementasikan dua website perusahaan dan landing page dari desain Figma dengan layout responsif.",
-      "Merapikan kode yang ada dan menyesuaikan struktur frontend dengan perubahan kebutuhan proyek."
-    ]
+      "Membantu tim mengembangkan situs marketplace pulsa dan paket data menggunakan PHP native dan MySQL hingga diluncurkan dalam waktu kurang dari dua bulan.",
+      "Berpartisipasi dalam integrasi database MySQL dasar serta pembuatan formulir input untuk pencatatan data pengguna dan transaksi.",
+      "Membantu penyesuaian tampilan antarmuka responsif agar dapat diakses dengan baik di layar ponsel maupun desktop."
+    ],
+    "techStack": ["PHP Native", "MySQL"],
+    "projectSlugs": []
   }
 ]

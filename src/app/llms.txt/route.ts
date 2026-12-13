@@ -49,10 +49,14 @@ export function GET() {
     ),
     "",
     "## Pengalaman",
-    ...experiences.map(
-      (experience) =>
-        `- ${experience.position} di ${experience.company} (${yearRange(experience.startDate, experience.endDate)})`,
-    ),
+    ...experiences.map((experience) => {
+      const meta = [experience.employmentType, experience.location]
+        .filter(Boolean)
+        .join(", ");
+      const metaSuffix = meta ? ` [${meta}]` : "";
+      const summary = experience.summary ? `: ${experience.summary}` : "";
+      return `- ${experience.position} di ${experience.company}${metaSuffix} (${yearRange(experience.startDate, experience.endDate)})${summary}`;
+    }),
     "",
     "## Proyek",
     ...projects.map(
