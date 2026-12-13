@@ -177,6 +177,9 @@ export function HomeShowcase({
             </article>
           ))}
         </div>
+        <Link className="text-link" href="/about">
+          Lihat pengalaman lengkap <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </section>
       <section
         className="about-section section-shell home-experience"
