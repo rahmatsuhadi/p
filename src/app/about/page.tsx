@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ExperienceList } from "@/components/sections/ExperienceList";
 import {
   getEducation,
   getExperiences,
   getProfile,
+  getProjects,
   getSkills,
 } from "@/lib/data";
+import { formatDateRange } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: { absolute: "Tentang Saya — Rahmat Suhadi, Full-stack Web Developer" },
@@ -28,22 +31,10 @@ export const metadata: Metadata = {
   },
 };
 
-function formatDateRange(startDate: string, endDate: string) {
-  const formatDate = (value: string) => {
-    const [year, month] = value.split("-");
-    if (!month) return year;
-    const label = new Intl.DateTimeFormat("id-ID", {
-      month: "short",
-      timeZone: "UTC",
-    }).format(new Date(Date.UTC(Number(year), Number(month) - 1, 1)));
-    return `${label} ${year}`;
-  };
-  return `${formatDate(startDate)} – ${formatDate(endDate)}`;
-}
-
 export default function AboutPage() {
   const profile = getProfile();
   const experiences = getExperiences();
+  const projects = getProjects();
   const education = getEducation();
   const skills = getSkills();
   const primarySkills = skills.filter(
@@ -110,27 +101,7 @@ export default function AboutPage() {
               Pengalaman
             </h2>
           </div>
-          <div className="experience-list">
-            {experiences.map((experience) => (
-              <article
-                className="experience-row"
-                key={`${experience.company}-${experience.position}`}
-              >
-                <div className="experience-title-block">
-                  <h3>{experience.position}</h3>
-                  <p>{experience.company}</p>
-                </div>
-                <p className="experience-dates">
-                  {formatDateRange(experience.startDate, experience.endDate)}
-                </p>
-                <ul>
-                  {experience.contributions.map((contribution) => (
-                    <li key={contribution}>{contribution}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
+          <ExperienceList experiences={experiences} projects={projects} />
         </section>
 
         <section
@@ -154,13 +125,13 @@ export default function AboutPage() {
                 </section>
               ))}
             </div>
-            <section
+            {/* <section
               className="skill-exploration"
               aria-labelledby="exploring-title"
             >
               <h3 id="exploring-title">Sedang Dipelajari</h3>
               <p>Pengembangan aplikasi mobile</p>
-            </section>
+            </section> */}
           </div>
 
           <div className="about-section education-section">

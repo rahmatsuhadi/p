@@ -1139,6 +1139,14 @@
   line-height: 1.5;
 }
 
+.experience-title-block .experience-meta {
+  margin: 0.25rem 0 0;
+  color: #72503e;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
 .experience-dates {
   margin: 0;
   color: #72503e;
@@ -1147,7 +1155,20 @@
   line-height: 1.5;
 }
 
-.experience-row ul,
+.experience-body {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.experience-summary {
+  margin: 0;
+  color: #3f3d38;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.experience-contributions,
 .case-sections ul {
   display: grid;
   gap: 0.55rem;
@@ -1156,6 +1177,45 @@
   color: #625f59;
   font-size: 0.875rem;
   line-height: 1.6;
+}
+
+.experience-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-tech-list li {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 0.28rem 0.65rem;
+  color: #4c4a44;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.experience-projects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  color: #625f59;
+  font-size: 0.8rem;
+}
+
+.experience-project-link {
+  color: #72503e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.experience-project-link:hover {
+  color: var(--foreground);
 }
 
 .about-details {
@@ -1814,7 +1874,7 @@
   .experience-row {
     grid-template-columns: minmax(0, 1fr) 120px;
   }
-  .experience-row ul {
+  .experience-body {
     grid-column: 1 / -1;
   }
   .archive-feature-1 {
@@ -1896,7 +1956,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.65rem 1rem;
   }
-  .experience-row ul {
+  .experience-body {
     grid-column: 1 / -1;
   }
   .archive-featured {

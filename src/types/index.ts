@@ -37,10 +37,15 @@ export interface Project {
 
 export interface Experience {
   company: string;
+  location?: string;
+  employmentType?: string;
   position: string;
   startDate: string;
   endDate: string;
+  summary?: string;
   contributions: string[];
+  techStack?: string[];
+  projectSlugs?: string[];
 }
 
 export interface Education {
